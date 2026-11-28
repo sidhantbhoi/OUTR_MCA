@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MCA OUTR">
+  <rect width="64" height="64" rx="12" fill="#092b55"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#ffffff">MCA</text>
+  <rect x="12" y="45" width="40" height="4" rx="2" fill="#e87924"/>
+</svg>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Department of MCA, OUTR Bhubaneswar</title>
+    <meta name="description" content="The page you are looking for could not be found on the MCA department website of OUTR Bhubaneswar.">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#092b55">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/enhancements.css">
+    <link rel="stylesheet" href="assets/css/phase4.css">
+</head>
+
+<body>
+    <!-- UTILITY BAR -->
+
+    <div class="utility">
+        <div class="container utility-inner">
+            <div class="utility-links">
+                <a href="https://alumni.cet.edu.in/">Alumni</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/" target="_blank" rel="noopener">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="utility-links">
+                <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSITY HEADER -->
+
+    <header class="university">
+        <div class="container university-inner">
+
+            <div class="identity">
+                <div class="emblem">
+                    <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
+                </div>
+
+                <div>
+                    <div class="site-name">ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</div>
+                    <p>FORMERLY COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+                    <p>BHUBANESWAR - 751029, ODISHA, INDIA</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button aria-label="Increase text size" onclick="changeFont(1)">A+</button>
+                <button aria-label="Decrease text size" onclick="changeFont(-1)">A-</button>
+                <button aria-label="Toggle dark mode" onclick="toggleTheme()">◐</button>
+                <button aria-label="Search the site" onclick="toggleSearch()">⌕</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container nav-inner">
+
+            <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="index.html">HOME</a></li>
+
+                <li>
+                    <a href="about.html" onclick="toggleDropdown(event)">ABOUT ▾</a>
+                    <div class="dropdown">
+                        <a href="about.html">About Department</a>
+                        <a href="faculty.html">Department Faculty</a>
+                        <a href="contact.html">Contact Information</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="academics.html" onclick="toggleDropdown(event)">ACADEMICS ▾</a>
+                    <div class="dropdown">
+                        <a href="programme.html">Programme &amp; Syllabus</a>
+                        <a href="downloads.html">Downloads</a>
+                        <a href="academics.html">Course Resources</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="faculty.html" onclick="toggleDropdown(event)">FACULTY ▾</a>
+                    <div class="dropdown">
+                        <a href="faculty.html">Faculty Directory</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="notices.html" onclick="toggleDropdown(event)">STUDENT ▾</a>
+                    <div class="dropdown">
+                        <a href="notices.html">Department Notices</a>
+                        <a href="events.html">Events</a>
+                        <a href="gallery.html">Photo Gallery</a>
+                        <a href="academics.html">Study Resources</a>
+                        <a href="https://results.cet.edu.in/">Results</a>
+                    </div>
+                </li>
+
+                <li><a href="placements.html">PLACEMENTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+
+            </ul>
+
+            <div class="nav-right">
+                <button id="navLogin" onclick="location.href='login.html'">STUDENT LOGIN ↗</button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- SEARCH -->
+
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-inner">
+                <input type="search" id="searchInput" placeholder="Search department information...">
+                <button class="btn" onclick="searchWebsite()">SEARCH</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+
+    <!-- NEWS TICKER (filled by main.js from NOTICES in data.js) -->
+    <div class="ticker">
+        <div class="container ticker-inner">
+            <div class="ticker-label"><i></i><span>LATEST NEWS</span></div>
+            <div class="ticker-window">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="page-banner"><div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> › Page not found</div><h1>Page not found</h1></div></section>
+
+    <section class="section"><div class="container err-page">
+      <div class="code" aria-hidden="true">404</div>
+      <h2>We could not find that page</h2>
+      <p>The link may be old or mistyped. Try one of these instead.</p>
+      <a class="btn" href="index.html">GO TO HOME</a>
+      <a class="btn" href="notices.html" style="margin-left:8px">NOTICE BOARD</a>
+      <a class="btn" href="contact.html" style="margin-left:8px">CONTACT</a>
+    </div></section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-grid">
+
+            <div class="footer-col">
+                <h3>DEPARTMENT OF MCA</h3>
+
+                <p>
+                    School of Computer Sciences<br>
+                    Odisha University of Technology and Research, Bhubaneswar.
+                </p>
+
+                <p style="margin-top:15px">
+                    A student-developed academic information portal for the MCA department.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>ACADEMICS</h3>
+                <a href="about.html">About Department</a>
+                <a href="faculty.html">Faculty Directory</a>
+                <a href="programme.html">Programme &amp; Syllabus</a>
+                <a href="academics.html">Study Resources</a>
+                <a href="placements.html">Placements</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>STUDENT CORNER</h3>
+                <a href="notices.html">Notice Board</a>
+                <a href="events.html">Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="placements.html">Placement Information</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>IMPORTANT LINKS</h3>
+                <a href="https://www.outr.ac.in/">OUTR Official Website</a>
+                <a href="https://www.outr.ac.in/">University Information</a>
+                <a href="https://www.outr.ac.in/">Academic Calendar</a>
+                <a href="https://www.outr.ac.in/">Admission Information</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© <span id="year"></span> Department of MCA | OUTR Bhubaneswar</span>
+                <span>Designed using HTML, CSS & JavaScript</span>
+                <span>Academic Student Project</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        ↑
+    </button>
+
+
+        <!-- SCRIPTS -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/content.js"></script>
+</body>
+
+</html>

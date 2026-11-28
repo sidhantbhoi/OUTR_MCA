@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Department of MCA, OUTR Bhubaneswar</title>
+    <meta name="description"
+        content="Official academic portal of the Department of MCA, Odisha University of Technology and Research, Bhubaneswar.">
+    <meta property="og:title" content="Home | MCA, OUTR Bhubaneswar">
+    <meta property="og:description"
+        content="Official academic portal of the Department of MCA, Odisha University of Technology and Research, Bhubaneswar.">
+    <meta property="og:type" content="website">
+    <!-- STYLES: base = original design, enhancements = glow/shadow/ticker/slider polish -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#092b55">
+    <link rel="canonical" href="https://your-domain.com/">
+    <meta property="og:url" content="https://your-domain.com/">
+    <meta property="og:image" content="https://your-domain.com/assets/images/og-image.png">
+    <meta property="og:site_name" content="Department of MCA, OUTR Bhubaneswar">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/enhancements.css">
+    <link rel="stylesheet" href="assets/css/phase4.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollegeOrUniversity",
+      "name": "Odisha University of Technology and Research",
+      "alternateName": "OUTR Bhubaneswar",
+      "url": "https://www.outr.ac.in/",
+      "logo": "https://your-domain.com/assets/images/logo_outr.png",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bhubaneswar", "addressRegion": "Odisha", "postalCode": "751029", "addressCountry": "IN" },
+      "department": {
+        "@type": "EducationalOrganization",
+        "name": "Department of Master of Computer Applications (MCA), School of Computer Sciences",
+        "url": "https://your-domain.com/"
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- UTILITY BAR -->
+
+    <div class="utility">
+        <div class="container utility-inner">
+            <div class="utility-links">
+                <a href="https://alumni.cet.edu.in/">Alumni</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/" target="_blank" rel="noopener">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="utility-links">
+                <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSITY HEADER -->
+
+    <header class="university">
+        <div class="container university-inner">
+
+            <div class="identity">
+                <div class="emblem">
+                    <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
+                </div>
+
+                <div>
+                    <h1>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h1>
+                    <p>FORMERLY COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+                    <p>BHUBANESWAR - 751029, ODISHA, INDIA</p>
+                </div>
+            </div>
+
+
+            <div class="header-actions">
+
+                <a href="#notices" class="header-link">📢 Notices</a>
+
+                <a href="#examinations" class="header-link">📝 Exams</a>
+
+                <a href="#placements" class="header-link">💼 Placements</a>
+
+                <a href="#resources" class="header-link">📚 Resources</a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container nav-inner">
+
+            <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li class="active"><a href="index.html">HOME</a></li>
+
+                <li>
+                    <a href="about.html" onclick="toggleDropdown(event)">ABOUT ▾</a>
+                    <div class="dropdown">
+                        <a href="about.html">About Department</a>
+                        <a href="faculty.html">Department Faculty</a>
+                        <a href="contact.html">Contact Information</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="academics.html" onclick="toggleDropdown(event)">ACADEMICS ▾</a>
+                    <div class="dropdown">
+                        <a href="programme.html">Programme &amp; Syllabus</a>
+                        <a href="downloads.html">Downloads</a>
+                        <a href="academics.html">Course Resources</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="faculty.html" onclick="toggleDropdown(event)">FACULTY ▾</a>
+                    <div class="dropdown">
+                        <a href="faculty.html">Faculty Directory</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="notices.html" onclick="toggleDropdown(event)">STUDENT ▾</a>
+                    <div class="dropdown">
+                        <a href="notices.html">Department Notices</a>
+                        <a href="events.html">Events</a>
+                        <a href="gallery.html">Photo Gallery</a>
+                        <a href="academics.html">Study Resources</a>
+                        <a href="https://results.cet.edu.in/">Results</a>
+                    </div>
+                </li>
+
+                <li><a href="placements.html">PLACEMENTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+
+            </ul>
+
+            <div class="nav-right">
+                <button id="navLogin" onclick="location.href='login.html'">STUDENT LOGIN ↗</button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- SEARCH -->
+
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-inner">
+                <input type="search" id="searchInput" placeholder="Search department information...">
+                <button class="btn" onclick="searchWebsite()">SEARCH</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+
+    <!-- NEWS TICKER (filled by main.js from NOTICES in data.js) -->
+    <div class="ticker">
+        <div class="container ticker-inner">
+            <div class="ticker-label"><i></i><span>LATEST NEWS</span></div>
+            <div class="ticker-window">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- HERO SLIDER -->
+
+    <header class="hero" id="home">
+
+        <div class="hero-slide active" style="background-image:url('assets/images/OUTR_IMG.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('assets/images/cse.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('assets/images/software.jpg')"></div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <div class="tag" id="heroTag">SCHOOL OF COMPUTER SCIENCES</div>
+
+            <h2 id="heroTitle">DEPARTMENT OF<br><span class="accent">MASTER OF COMPUTER APPLICATIONS</span></h2>
+
+            <p id="heroDescription">
+                Welcome to the MCA Department of Odisha University of Technology
+                and Research, Bhubaneswar. Explore academic excellence,
+                innovation and technological learning.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="about.html" class="btn">EXPLORE DEPARTMENT</a>
+                <a href="academics.html" class="btn" style="background:white;color:#092b55">ACADEMICS</a>
+            </div>
+
+            <div class="hero-dots" id="heroDots">
+                <button class="active" aria-label="Show slide 1"></button>
+                <button aria-label="Show slide 2"></button>
+                <button aria-label="Show slide 3"></button>
+            </div>
+
+        </div>
+
+        <div class="hero-count" id="heroCount">01 / 03</div>
+        <div class="hero-arrow">
+            <button aria-label="Previous slide" onclick="moveSlide(-1)">❮</button>
+            <button aria-label="Next slide" onclick="moveSlide(1)">❯</button>
+        </div>
+
+    </header>
+
+
+    <!-- NOTICE CENTRE -->
+
+    <section class="section" id="notices">
+        <div class="container">
+
+            <div class="section-head">
+                <small>INFORMATION HUB</small>
+                <h2>Notices, Examination & Updates</h2>
+                <p>Important information for MCA students.</p>
+            </div>
+
+            <div class="notice-layout">
+
+                <div class="notice-main">
+
+                    <h3>Notice Board</h3>
+
+                    <div class="tabs" id="noticeTabs">
+                        <button class="tab active" data-category="All">All</button>
+                        <button class="tab" data-category="Notice">Notices</button>
+                        <button class="tab" data-category="Exam">Exam/Results</button>
+                        <button class="tab" data-category="Academic">Academic</button>
+                        <button class="tab" data-category="Events">Events</button>
+                        <button class="tab" data-category="Placement">Placement</button>
+                    </div>
+
+                    <div id="noticeList"></div>
+
+                    <button class="btn view-all" onclick="showAllNotices()">VIEW ALL NOTICES</button>
+
+                </div>
+
+                <aside class="notice-side">
+                    <h3>Important Resources</h3>
+
+                    <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                    <a href="https://outr-erp.cet.edu.in/">OUTR ERP Portal ↗</a>
+                    <a href="https://results.cet.edu.in/">Examination Results ↗</a>
+                    <a href="https://fees.cet.edu.in/">Online Fee Payment ↗</a>
+                    <a href="academics.html">MCA Study Resources ↗</a>
+                    <a href="contact.html">Department Contact ↗</a>
+                </aside>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT DEPARTMENT -->
+
+    <section class="section" id="about" style="background:white">
+        <div class="container about-grid">
+
+            <img class="about-image" src="assets/images/department.jpg" alt="University campus">
+
+            <div class="about-content">
+
+                <small class="orange">ABOUT OUR DEPARTMENT</small>
+
+                <h2>Welcome to the Department of MCA</h2>
+
+                <p>
+                    Master in Computer Application is one of the oldest programs of the University. It was established
+                    in the year 1993, in College of Engineering and Technology under Orissa University of Agriculture
+                    and Technology. In the past 30 years, the program has developed manifold and undergone many changes
+                    such as from 3 years program to a 2 years program. The very fact that only the top rankers of the
+                    OJEE are eligible to study in this department speaks tons about the importance of the program in the
+                    state educational scenario.
+
+                </p>
+
+                <p>
+                    The programme focuses on computer applications, software
+                    development, programming, database systems and emerging
+                    areas of information technology.
+                </p>
+
+                <p>
+                    Students are encouraged to develop technical knowledge,
+                    analytical thinking, creativity and practical problem-solving
+                    abilities through academic and project-based learning.
+                </p>
+
+                <div class="about-points">
+                    <div class="point">✔ Technical Learning</div>
+                    <div class="point">✔ Practical Projects</div>
+                    <div class="point">✔ Research & Innovation</div>
+                    <div class="point">✔ Professional Development</div>
+                </div>
+
+                <a class="btn" href="https://www.outr.ac.in/" target="_blank" rel="noopener">
+                    UNIVERSITY WEBSITE ↗
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FACULTY DIRECTORY -->
+
+    <section class="section" id="faculty">
+        <div class="container">
+
+            <div class="section-head center">
+                <small>OUR ACADEMIC COMMUNITY</small>
+                <h2>Faculty & Department Directory</h2>
+                <p>Academic guidance and teaching resources.</p>
+            </div>
+
+            <div class="faculty-grid">
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">DG</div>
+                    <h3>Dr. Debasis Gountia</h3>
+                    <p>Associate Professor</p>
+                    <small>School of Computer Sciences · Ph.D.</small><br>
+                    <small><a href="mailto:dgountia@outr.ac.in">dgountia@outr.ac.in</a></small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">JM</div>
+                    <h3>Dr. Jibitesh Mishra</h3>
+                    <p>Professor</p>
+                    <small>School of Computer Sciences</small><br>
+                    <small><a href="mailto:jmishra@outr.ac.in">jmishra@outr.ac.in</a></small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">MN</div>
+                    <h3>Manjit Kumar Nayak</h3>
+                    <p>Assistant Professor</p>
+                    <small>School of Computer Sciences</small><br>
+                    <small><a href="mailto:manjitcsa@outr.ac.in">manjitcsa@outr.ac.in</a></small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">RD</div>
+                    <h3>Dr. Ranjan Kumar Dash</h3>
+                    <p>Professor</p>
+                    <small>School of Computer Sciences</small><br>
+                    <small><a href="mailto:rkdash@outr.ac.in">rkdash@outr.ac.in</a></small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">SM</div>
+                    <h3>Dr. Subasish Mohapatra</h3>
+                    <p>Assistant Professor</p>
+                    <small>School of Computer Sciences</small><br>
+                    <small><a href="mailto:smohapatra@outr.ac.in">smohapatra@outr.ac.in</a></small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">SP</div>
+                    <h3>Ms. Swarna Lata Pati</h3>
+                    <p>Assistant Professor</p>
+                    <small>School of Computer Sciences</small><br>
+                    <small><a href="mailto:spati@outr.ac.in">spati@outr.ac.in</a></small>
+                </div>
+
+            </div>
+
+            <p class="small muted center" style="margin-top:15px">
+                Faculty details are taken from the official OUTR website. For the latest information, visit
+                <a href="https://www.outr.ac.in/" target="_blank" rel="noopener">outr.ac.in ↗</a>.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ACADEMIC RESOURCES -->
+
+    <section class="section" id="resources">
+        <div class="container">
+
+            <div class="section-head">
+                <small>ACADEMIC RESOURCES</small>
+                <h2>Study Materials & Useful Links</h2>
+                <p>Organised resources for MCA students.</p>
+            </div>
+
+            <div class="link-grid">
+
+                <a class="resource" href="downloads.html">HTML & Web Technologies ↗</a>
+                <a class="resource" href="downloads.html">JavaScript ↗</a>
+                <a class="resource" href="https://www.geeksforgeeks.org/dbms/introduction-of-dbms-database-management-system-set-1/">Database Management ↗</a>
+                <a class="resource" href="https://www.geeksforgeeks.org/dsa/data-structure-meaning/">Data Structures ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Previous Question Papers ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Syllabus & Regulations ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Academic Notices ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">University Website ↗</a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PLACEMENT HIGHLIGHTS - NEW SECTION -->
+
+    <section class="placement" id="placements">
+
+        <div class="container">
+
+            <div class="placement-header">
+                <div>
+                    <small class="orange">CAREER & OPPORTUNITIES</small>
+                    <h2>Placement Highlights</h2>
+                    <p>Career opportunities and industry connections.</p>
+                </div>
+
+                <div class="placement-controls">
+                    <button aria-label="Previous companies" onclick="movePlacement(-1)">❮</button>
+                    <button aria-label="Next companies" onclick="movePlacement(1)">❯</button>
+                </div>
+            </div>
+
+            <div class="placement-window">
+                <div class="placement-track" id="placementTrack">
+
+                    <div class="placement-card">
+                        <div class="company-logo">T</div>
+                        <h3>TCS</h3>
+                        <p>Information Technology</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">I</div>
+                        <h3>Infosys</h3>
+                        <p>Software & IT Services</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">W</div>
+                        <h3>Wipro</h3>
+                        <p>Technology Services</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">A</div>
+                        <h3>Accenture</h3>
+                        <p>Consulting & Technology</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">C</div>
+                        <h3>Cognizant</h3>
+                        <p>Digital Technology</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">D</div>
+                        <h3>Deloitte</h3>
+                        <p>Technology & Consulting</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="placement-note">
+                Illustrative company showcase only. This does not represent verified MCA placement records or
+                recruitment confirmation.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- QUICK PORTALS -->
+
+    <div class="portal-strip">
+        <div class="container portals">
+
+            <a class="portal" href="https://outr-erp.cet.edu.in/" target="_blank" rel="noopener">
+                <span class="symbol">🔐</span>
+                <strong>ERP LOGIN</strong>
+            </a>
+
+            <a class="portal" href="https://results.cet.edu.in/" target="_blank" rel="noopener">
+                <span class="symbol">📊</span>
+                <strong>RESULTS</strong>
+            </a>
+
+            <a class="portal" href="https://fees.cet.edu.in/" target="_blank" rel="noopener">
+                <span class="symbol">💳</span>
+                <strong>FEE PAYMENT</strong>
+            </a>
+
+            <a class="portal" href="notices.html">
+                <span class="symbol">📢</span>
+                <strong>NOTICE BOARD</strong>
+            </a>
+
+            <a class="portal" href="downloads.html">
+                <span class="symbol">📚</span>
+                <strong>SYLLABUS</strong>
+            </a>
+
+            <a class="portal" href="placements.html">
+                <span class="symbol">💼</span>
+                <strong>PLACEMENTS</strong>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- RECOGNITION -->
+
+    <div class="recognition">
+        <div class="container recognition-grid">
+            <div><strong>OUTR</strong><span>State Technical University</span></div>
+            <div><strong>1981</strong><span>Institution Established</span></div>
+            <div><strong>NAAC</strong><span>Accreditation Information</span></div>
+            <div><strong>AICTE</strong><span>Recognised Institution</span></div>
+            <div><strong>UGC</strong><span>Recognised University</span></div>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+        <div class="container stats-grid">
+            <div class="stat"><strong data-count="2">0</strong><span>Year MCA Programme</span></div>
+            <div class="stat"><strong data-count="4">0</strong><span>Academic Semesters</span></div>
+            <div class="stat"><strong data-count="6">0</strong><span>Learning Areas</span></div>
+            <div class="stat"><strong data-count="100">0</strong><span>Learning Opportunities</span></div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-grid">
+
+            <div class="footer-col">
+                <h3>DEPARTMENT OF MCA</h3>
+
+                <p>
+                    School of Computer Sciences<br>
+                    Odisha University of Technology and Research, Bhubaneswar.
+                </p>
+
+                <p style="margin-top:15px">
+                    A student-developed academic information portal for the MCA department.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>ACADEMICS</h3>
+                <a href="about.html">About Department</a>
+                <a href="faculty.html">Faculty Directory</a>
+                <a href="programme.html">Programme &amp; Syllabus</a>
+                <a href="academics.html">Study Resources</a>
+                <a href="placements.html">Placements</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>STUDENT CORNER</h3>
+                <a href="notices.html">Notice Board</a>
+                <a href="events.html">Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="placements.html">Placement Information</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>IMPORTANT LINKS</h3>
+                <a href="https://www.outr.ac.in/">OUTR Official Website</a>
+                <a href="https://www.outr.ac.in/">University Information</a>
+                <a href="https://www.outr.ac.in/">Academic Calendar</a>
+                <a href="https://www.outr.ac.in/">Admission Information</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© <span id="year"></span> Department of MCA | OUTR Bhubaneswar</span>
+                <span>Designed using HTML, CSS & JavaScript</span>
+                <span>Academic Student Project</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        ↑
+    </button>
+
+
+    <!-- SCRIPTS: data first (editable content), then behaviour -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/content.js"></script>
+</body>
+
+</html>

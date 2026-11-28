@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Department of MCA, OUTR Bhubaneswar</title>
+    <meta name="description" content="Admin dashboard for managing notices, faculty, placements and content of the MCA department portal.">
+    <meta property="og:title" content="Admin | MCA, OUTR Bhubaneswar">
+    <meta property="og:description" content="Admin dashboard.">
+    <meta property="og:type" content="website">
+    <!-- STYLES: base = original design, enhancements = glow/shadow/ticker/slider polish -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#092b55">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/enhancements.css">
+    <link rel="stylesheet" href="assets/css/phase4.css">
+</head>
+<body>
+    <!-- UTILITY BAR -->
+
+    <div class="utility">
+        <div class="container utility-inner">
+            <div class="utility-links">
+                <a href="https://alumni.cet.edu.in/">Alumni</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/" target="_blank" rel="noopener">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="utility-links">
+                <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSITY HEADER -->
+
+    <header class="university">
+        <div class="container university-inner">
+
+            <div class="identity">
+                <div class="emblem">
+                    <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
+                </div>
+
+                <div>
+                    <div class="site-name">ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</div>
+                    <p>FORMERLY COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+                    <p>BHUBANESWAR - 751029, ODISHA, INDIA</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button aria-label="Increase text size" onclick="changeFont(1)">A+</button>
+                <button aria-label="Decrease text size" onclick="changeFont(-1)">A-</button>
+                <button aria-label="Toggle dark mode" onclick="toggleTheme()">◐</button>
+                <button aria-label="Search the site" onclick="toggleSearch()">⌕</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container nav-inner">
+
+            <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="index.html">HOME</a></li>
+
+                <li>
+                    <a href="about.html" onclick="toggleDropdown(event)">ABOUT ▾</a>
+                    <div class="dropdown">
+                        <a href="about.html">About Department</a>
+                        <a href="faculty.html">Department Faculty</a>
+                        <a href="contact.html">Contact Information</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="academics.html" onclick="toggleDropdown(event)">ACADEMICS ▾</a>
+                    <div class="dropdown">
+                        <a href="programme.html">Programme &amp; Syllabus</a>
+                        <a href="downloads.html">Downloads</a>
+                        <a href="academics.html">Course Resources</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="faculty.html" onclick="toggleDropdown(event)">FACULTY ▾</a>
+                    <div class="dropdown">
+                        <a href="faculty.html">Faculty Directory</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="notices.html" onclick="toggleDropdown(event)">STUDENT ▾</a>
+                    <div class="dropdown">
+                        <a href="notices.html">Department Notices</a>
+                        <a href="events.html">Events</a>
+                        <a href="gallery.html">Photo Gallery</a>
+                        <a href="academics.html">Study Resources</a>
+                        <a href="https://results.cet.edu.in/">Results</a>
+                    </div>
+                </li>
+
+                <li><a href="placements.html">PLACEMENTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+
+            </ul>
+
+            <div class="nav-right">
+                <button id="navLogin" onclick="location.href='login.html'">STUDENT LOGIN ↗</button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- SEARCH -->
+
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-inner">
+                <input type="search" id="searchInput"
+                    placeholder="Search department information...">
+                <button class="btn" onclick="searchWebsite()">SEARCH</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    
+    <!-- NEWS TICKER (filled by main.js from NOTICES in data.js) -->
+    <div class="ticker"><div class="container ticker-inner">
+        <div class="ticker-label"><i></i><span>LATEST NEWS</span></div>
+        <div class="ticker-window"><div class="ticker-track" id="tickerTrack"></div></div>
+    </div></div>
+
+    <section class="page-banner"><div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> › Admin Dashboard</div><h1>Admin Dashboard</h1></div></section>
+    
+    <section class="section"><div class="container" id="adminRoot">
+
+      <nav class="admin-jump" aria-label="Jump to section">
+        <a href="#sec-notices">Notices</a><a href="#sec-faculty">Faculty</a><a href="#sec-placements">Placements</a>
+        <a href="#sec-courses">Syllabus subjects</a><a href="#sec-downloads">Downloads</a><a href="#sec-events">Events</a>
+        <a href="#sec-gallery">Gallery</a><a href="#sec-users">Users</a><a href="#sec-messages">Messages</a>
+      </nav>
+
+      <!-- ===== NOTICES (add / edit / attachment) ===== -->
+      <div class="form-card admin-sec" id="sec-notices"><h3>Publish a notice</h3>
+        <form id="noticeForm">
+          <label for="nTitle">Title</label><input id="nTitle" maxlength="200" required>
+          <label for="nCat">Category</label>
+          <select id="nCat"><option>Notice</option><option>Exam</option><option>Academic</option><option>Events</option><option>Placement</option></select>
+          <label for="nLink">Attachment link (optional, must start with https://)</label><input id="nLink" type="url" placeholder="https://...">
+          <label for="nFile">...or upload a PDF / image (optional, max 5 MB)</label><input id="nFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp">
+          <label><input type="checkbox" id="nNew" style="width:auto"> Mark as NEW</label>
+          <button class="btn" type="submit">PUBLISH</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="nMsg"></div>
+      </div>
+      <div class="section-head"><h2>Manage Notices</h2></div><div class="notice-main" id="aNotices"></div>
+
+      <!-- ===== FACULTY ===== -->
+      <div class="form-card admin-sec" id="sec-faculty" style="margin-top:34px"><h3>Faculty directory</h3>
+        <p class="muted small">While this list is empty, the website keeps showing the default cards.</p>
+        <form id="facultyForm">
+          <label for="fName">Name</label><input id="fName" maxlength="120" required>
+          <label for="fDesig">Designation</label><input id="fDesig" maxlength="160" placeholder="e.g. Assistant Professor">
+          <label for="fNote">Short note (optional)</label><input id="fNote" maxlength="200" placeholder="e.g. Database Systems, Data Mining">
+          <label for="fPhoto">Photo link (optional, https://)</label><input id="fPhoto" type="url">
+          <label for="fFile">...or upload a photo (JPG/PNG/WEBP, max 5 MB)</label><input id="fFile" type="file" accept=".jpg,.jpeg,.png,.webp">
+          <label for="fOrder">Display order (small number shows first)</label><input id="fOrder" type="number" value="0">
+          <button class="btn" type="submit">ADD FACULTY</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="fMsg"></div>
+      </div>
+      <div class="section-head"><h2>Manage Faculty</h2></div><div class="notice-main" id="aFaculty"></div>
+
+      <!-- ===== PLACEMENTS ===== -->
+      <div class="form-card admin-sec" id="sec-placements" style="margin-top:34px"><h3>Placement companies</h3>
+        <p class="muted small">While this list is empty, the website keeps showing the default cards.</p>
+        <form id="placementForm">
+          <label for="pCompany">Company</label><input id="pCompany" maxlength="120" required>
+          <label for="pSector">Sector</label><input id="pSector" maxlength="160" placeholder="e.g. Information Technology">
+          <label for="pTag">Tagline</label><input id="pTag" maxlength="160" placeholder="e.g. Recruitment Opportunity">
+          <label for="pOrder">Display order (small number shows first)</label><input id="pOrder" type="number" value="0">
+          <button class="btn" type="submit">ADD COMPANY</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="pMsg"></div>
+      </div>
+      <div class="section-head"><h2>Manage Placements</h2></div><div class="notice-main" id="aPlacements"></div>
+
+      <!-- ===== PROGRAMME SUBJECTS (Programme & Syllabus page) ===== -->
+      <div class="form-card admin-sec" id="sec-courses" style="margin-top:34px"><h3>Programme subjects</h3>
+        <p class="muted small">Shown on the Programme &amp; Syllabus page. While this list is empty, a clearly marked sample is shown instead.</p>
+        <form id="courseForm">
+          <label for="crsSem">Semester</label>
+          <select id="crsSem"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          <label for="crsCode">Subject code (optional)</label><input id="crsCode" maxlength="20" placeholder="e.g. MCA101">
+          <label for="crsTitle">Subject name</label><input id="crsTitle" maxlength="160" required>
+          <label for="crsKind">Type</label>
+          <select id="crsKind"><option>Theory</option><option>Practical</option><option>Elective</option><option>Project</option></select>
+          <label for="crsCredits">Credits (optional)</label><input id="crsCredits" type="number" min="0" max="30" step="0.5">
+          <label for="crsOrder">Display order within the semester (small number shows first)</label><input id="crsOrder" type="number" value="0">
+          <button class="btn" type="submit">ADD SUBJECT</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="crsMsg" role="status"></div>
+      </div>
+      <div class="section-head"><h2>Manage Subjects</h2></div><div class="notice-main" id="aCourses"></div>
+
+      <!-- ===== DOWNLOADS ===== -->
+      <div class="form-card admin-sec" id="sec-downloads" style="margin-top:34px"><h3>Downloads centre</h3>
+        <form id="downloadForm">
+          <label for="dlTitle">Title</label><input id="dlTitle" maxlength="200" required placeholder="e.g. MCA Semester 1 Syllabus">
+          <label for="dlCat">Type</label>
+          <select id="dlCat"><option>Syllabus</option><option>Question Paper</option><option>Circular</option><option>Study Material</option><option>Form</option><option>Other</option></select>
+          <label for="dlSemSel">Semester (optional)</label>
+          <select id="dlSemSel"><option value="">Not specific</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option></select>
+          <label for="dlSubject">Subject (optional)</label><input id="dlSubject" maxlength="160">
+          <label for="dlLink">File link (https://...)</label><input id="dlLink" type="url" placeholder="https://...">
+          <label for="dlFile">...or upload a PDF / image (max 5 MB)</label><input id="dlFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp">
+          <button class="btn" type="submit">ADD DOWNLOAD</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="dlMsg" role="status"></div>
+      </div>
+      <div class="section-head"><h2>Manage Downloads</h2></div><div class="notice-main" id="aDownloads"></div>
+
+      <!-- ===== EVENTS ===== -->
+      <div class="form-card admin-sec" id="sec-events" style="margin-top:34px"><h3>Events</h3>
+        <form id="eventForm">
+          <label for="evTitle">Event title</label><input id="evTitle" maxlength="200" required>
+          <label for="evDate">Date</label><input id="evDate" type="date" required>
+          <label for="evVenue">Venue (optional)</label><input id="evVenue" maxlength="160">
+          <label for="evDesc">Description (optional, up to 1000 characters)</label><textarea id="evDesc" rows="3" maxlength="1000"></textarea>
+          <label for="evLink">Image link (optional, https://)</label><input id="evLink" type="url">
+          <label for="evFile">...or upload an image (JPG/PNG/WEBP, max 5 MB)</label><input id="evFile" type="file" accept=".jpg,.jpeg,.png,.webp">
+          <button class="btn" type="submit">ADD EVENT</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="evMsg" role="status"></div>
+      </div>
+      <div class="section-head"><h2>Manage Events</h2></div><div class="notice-main" id="aEvents"></div>
+
+      <!-- ===== GALLERY ===== -->
+      <div class="form-card admin-sec" id="sec-gallery" style="margin-top:34px"><h3>Photo gallery</h3>
+        <p class="muted small">Tip: choose several photos at once to add them in one go (they share the caption and category).</p>
+        <form id="galleryForm">
+          <label for="glCaption">Caption (optional)</label><input id="glCaption" maxlength="200">
+          <label for="glCat">Category</label>
+          <select id="glCat"><option>Campus</option><option>Events</option><option>Labs</option><option>Students</option><option>Other</option></select>
+          <label for="glLink">Image link (https://)</label><input id="glLink" type="url">
+          <label for="glFile">...or upload photos (JPG/PNG/WEBP, max 5 MB each)</label><input id="glFile" type="file" accept=".jpg,.jpeg,.png,.webp" multiple>
+          <button class="btn" type="submit">ADD PHOTO</button>
+          <button class="btn cancel-edit hidden" type="button">CANCEL EDIT</button>
+        </form><div class="form-msg" id="glMsg" role="status"></div>
+      </div>
+      <div class="section-head"><h2>Manage Photos</h2></div><div class="notice-main" id="aGallery"></div>
+
+      <!-- ===== USERS ===== -->
+      <div class="section-head admin-sec" id="sec-users" style="margin-top:34px"><h2>Registered Users</h2>
+        <p>Promote a student to admin, or demote an admin. You cannot change your own role.</p></div>
+      <div class="p4-filters"><input class="grow" id="usrSearch" type="search" placeholder="Search by name or email..." aria-label="Search users"></div>
+      <div class="form-msg" id="usrMsg" role="status"></div>
+      <div class="notice-main" id="aUsers"></div>
+
+      <div class="section-head admin-sec" id="sec-messages" style="margin-top:34px"><h2>Messages &amp; Feedback</h2></div><div class="notice-main" id="aMessages"></div>
+      <p style="margin-top:18px"><button class="btn" id="logoutBtn">LOGOUT</button></p>
+    </div></section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-grid">
+
+            <div class="footer-col">
+                <h3>DEPARTMENT OF MCA</h3>
+
+                <p>
+                    School of Computer Sciences<br>
+                    Odisha University of Technology and Research, Bhubaneswar.
+                </p>
+
+                <p style="margin-top:15px">
+                    A student-developed academic information portal for the MCA department.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>ACADEMICS</h3>
+                <a href="about.html">About Department</a>
+                <a href="faculty.html">Faculty Directory</a>
+                <a href="programme.html">Programme &amp; Syllabus</a>
+                <a href="academics.html">Study Resources</a>
+                <a href="placements.html">Placements</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>STUDENT CORNER</h3>
+                <a href="notices.html">Notice Board</a>
+                <a href="events.html">Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="placements.html">Placement Information</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>IMPORTANT LINKS</h3>
+                <a href="https://www.outr.ac.in/">OUTR Official Website</a>
+                <a href="https://www.outr.ac.in/">University Information</a>
+                <a href="https://www.outr.ac.in/">Academic Calendar</a>
+                <a href="https://www.outr.ac.in/">Admission Information</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© <span id="year"></span> Department of MCA | OUTR Bhubaneswar</span>
+                <span>Designed using HTML, CSS & JavaScript</span>
+                <span>Academic Student Project</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        ↑
+    </button>
+
+    
+    <!-- SCRIPTS: data first (editable content), then behaviour -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

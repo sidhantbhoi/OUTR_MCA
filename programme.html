@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme &amp; Syllabus | Department of MCA, OUTR Bhubaneswar</title>
+    <meta name="description" content="Semester-wise subjects, credits and syllabus documents of the two-year Master of Computer Applications (MCA) programme at OUTR Bhubaneswar.">
+    <link rel="canonical" href="https://your-domain.com/programme">
+    <meta property="og:title" content="Programme &amp; Syllabus | Department of MCA, OUTR Bhubaneswar">
+    <meta property="og:description" content="Semester-wise subjects, credits and syllabus documents of the two-year Master of Computer Applications (MCA) programme at OUTR Bhubaneswar.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-domain.com/programme">
+    <meta property="og:image" content="https://your-domain.com/assets/images/og-image.png">
+    <meta property="og:site_name" content="Department of MCA, OUTR Bhubaneswar">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#092b55">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/enhancements.css">
+    <link rel="stylesheet" href="assets/css/phase4.css">
+</head>
+
+<body>
+    <!-- UTILITY BAR -->
+
+    <div class="utility">
+        <div class="container utility-inner">
+            <div class="utility-links">
+                <a href="https://alumni.cet.edu.in/">Alumni</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/" target="_blank" rel="noopener">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="utility-links">
+                <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSITY HEADER -->
+
+    <header class="university">
+        <div class="container university-inner">
+
+            <div class="identity">
+                <div class="emblem">
+                    <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
+                </div>
+
+                <div>
+                    <div class="site-name">ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</div>
+                    <p>FORMERLY COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+                    <p>BHUBANESWAR - 751029, ODISHA, INDIA</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button aria-label="Increase text size" onclick="changeFont(1)">A+</button>
+                <button aria-label="Decrease text size" onclick="changeFont(-1)">A-</button>
+                <button aria-label="Toggle dark mode" onclick="toggleTheme()">◐</button>
+                <button aria-label="Search the site" onclick="toggleSearch()">⌕</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container nav-inner">
+
+            <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="index.html">HOME</a></li>
+
+                <li>
+                    <a href="about.html" onclick="toggleDropdown(event)">ABOUT ▾</a>
+                    <div class="dropdown">
+                        <a href="about.html">About Department</a>
+                        <a href="faculty.html">Department Faculty</a>
+                        <a href="contact.html">Contact Information</a>
+                    </div>
+                </li>
+
+                <li class="active">
+                    <a href="academics.html" onclick="toggleDropdown(event)">ACADEMICS ▾</a>
+                    <div class="dropdown">
+                        <a href="programme.html">Programme &amp; Syllabus</a>
+                        <a href="downloads.html">Downloads</a>
+                        <a href="academics.html">Course Resources</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="faculty.html" onclick="toggleDropdown(event)">FACULTY ▾</a>
+                    <div class="dropdown">
+                        <a href="faculty.html">Faculty Directory</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="notices.html" onclick="toggleDropdown(event)">STUDENT ▾</a>
+                    <div class="dropdown">
+                        <a href="notices.html">Department Notices</a>
+                        <a href="events.html">Events</a>
+                        <a href="gallery.html">Photo Gallery</a>
+                        <a href="academics.html">Study Resources</a>
+                        <a href="https://results.cet.edu.in/">Results</a>
+                    </div>
+                </li>
+
+                <li><a href="placements.html">PLACEMENTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+
+            </ul>
+
+            <div class="nav-right">
+                <button id="navLogin" onclick="location.href='login.html'">STUDENT LOGIN ↗</button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- SEARCH -->
+
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-inner">
+                <input type="search" id="searchInput" placeholder="Search department information...">
+                <button class="btn" onclick="searchWebsite()">SEARCH</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+
+    <!-- NEWS TICKER (filled by main.js from NOTICES in data.js) -->
+    <div class="ticker">
+        <div class="container ticker-inner">
+            <div class="ticker-label"><i></i><span>LATEST NEWS</span></div>
+            <div class="ticker-window">
+                <div class="ticker-track" id="tickerTrack"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="page-banner"><div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> › Programme &amp; Syllabus</div><h1>Programme &amp; Syllabus</h1></div></section>
+
+    <section class="section"><div class="container p4-wrap">
+      <div class="section-head"><small>MASTER OF COMPUTER APPLICATIONS</small><h2>Two-year MCA programme</h2>
+        <p>The MCA programme runs for four semesters under the School of Computer Sciences, OUTR Bhubaneswar. Subjects below follow the official scheme, listed semester by semester with teaching hours, credits and maximum marks.</p></div>
+      <div class="p4-facts">
+        <div><strong>2 years</strong><span>Programme duration</span></div>
+        <div><strong>4 semesters</strong><span>Theory, practical and project work</span></div>
+        <div><strong>68 credits</strong><span>Total programme credits</span></div>
+        <div><strong>School of Computer Sciences</strong><span>Parent school</span></div>
+      </div>
+      <div class="p4-filters"><div class="chips" role="group" aria-label="Filter by semester">
+        <button type="button" class="chip active" data-sem="all">All semesters</button>
+        <button type="button" class="chip" data-sem="1">Semester 1</button><button type="button" class="chip" data-sem="2">Semester 2</button>
+        <button type="button" class="chip" data-sem="3">Semester 3</button><button type="button" class="chip" data-sem="4">Semester 4</button></div></div>
+      <div class="p4-note"><strong>How to read this.</strong> PC = Professional Core, PE = Professional Elective, OE = Open Elective, MC = Mandatory/Common Course, LC = Lab Course, PR = Project/Practical/Internship, AC = Audit Course. L-T-P = Lecture, Tutorial, Practical hours per week. IA = Internal Assessment, EA = End-Semester Assessment, PA = Practical Assessment. Where a row says &ldquo;Any one&rdquo;, the student opts for one of the listed subjects.</div>
+      <div class="sem-wrap">
+      <div class="sem-block" id="sem1"><h3>Semester 1<span>18 credits · 800 marks</span></h3>
+        <div style="overflow-x:auto"><table class="course-table"><thead><tr><th>Type</th><th class="hide-sm">Code</th><th>Subject</th><th class="num" title="Lecture">L</th><th class="num" title="Tutorial">T</th><th class="num" title="Practical">P</th><th class="num">Credit</th><th class="num hide-sm" title="Internal Assessment">IA</th><th class="num hide-sm" title="End-Semester Assessment">EA</th><th class="num hide-sm" title="Practical Assessment">PA</th><th class="num hide-sm">Total</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kind Theory">PC 1</span></td><td class="hide-sm">CS6141</td><td>Introduction to Computational Techniques using C and C++</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>3</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Theory">PC 2</span></td><td class="hide-sm">CS6143</td><td>Computer Organization and Architecture</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>3</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td rowspan="3"><span class="kind Elective">PE 1</span><br><small class="muted">Any one</small></td><td class="hide-sm">CS6241</td><td>Web Design and Technology</td><td class="num" rowspan="3">3</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3"><strong>3</strong></td><td class="num hide-sm" rowspan="3">40</td><td class="num hide-sm" rowspan="3">60</td><td class="num hide-sm" rowspan="3">-</td><td class="num hide-sm" rowspan="3">100</td></tr>
+          <tr><td class="hide-sm">CS6243</td><td>Object Oriented Programming using Python</td></tr>
+          <tr><td class="hide-sm">CS6245</td><td>Full Stack Development</td></tr>
+          <tr><td><span class="kind Theory">MC 1</span></td><td class="hide-sm">BH6401</td><td>Mathematical Methods in Engineering</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>3</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Theory">MC 2</span></td><td class="hide-sm">MS6403</td><td>Research Methodology and IPR</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>2</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Practical">LC 1</span></td><td class="hide-sm">CS6541</td><td>Programming Lab using C and C++</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num"><strong>2</strong></td><td class="num hide-sm">-</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Practical">LC 2</span></td><td class="hide-sm">CS6543</td><td>Web Technology Lab</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num"><strong>2</strong></td><td class="num hide-sm">-</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Theory">AC 1</span></td><td class="hide-sm">-</td><td>Any one from the List of AC 1 (Appendix-I)</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+        </tbody><tfoot><tr><td colspan="3"><strong>Total</strong></td><td class="num"><strong>16</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>8</strong></td><td class="num"><strong>18</strong></td><td class="num hide-sm"><strong>240</strong></td><td class="num hide-sm"><strong>360</strong></td><td class="num hide-sm"><strong>200</strong></td><td class="num hide-sm"><strong>800</strong></td></tr></tfoot></table></div></div>
+      <div class="sem-block" id="sem2"><h3>Semester 2<span>19 credits · 800 marks</span></h3>
+        <div style="overflow-x:auto"><table class="course-table"><thead><tr><th>Type</th><th class="hide-sm">Code</th><th>Subject</th><th class="num" title="Lecture">L</th><th class="num" title="Tutorial">T</th><th class="num" title="Practical">P</th><th class="num">Credit</th><th class="num hide-sm" title="Internal Assessment">IA</th><th class="num hide-sm" title="End-Semester Assessment">EA</th><th class="num hide-sm" title="Practical Assessment">PA</th><th class="num hide-sm">Total</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kind Theory">PC 3</span></td><td class="hide-sm">CS6142</td><td>Data Structure and Design of Algorithms</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>3</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Theory">PC 4</span></td><td class="hide-sm">CS6144</td><td>Operating System</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>3</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td rowspan="3"><span class="kind Elective">PE 2</span><br><small class="muted">Any one</small></td><td class="hide-sm">CS6242</td><td>Computer Networks</td><td class="num" rowspan="3">3</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3"><strong>3</strong></td><td class="num hide-sm" rowspan="3">40</td><td class="num hide-sm" rowspan="3">60</td><td class="num hide-sm" rowspan="3">-</td><td class="num hide-sm" rowspan="3">100</td></tr>
+          <tr><td class="hide-sm">CS6244</td><td>Computer Security</td></tr>
+          <tr><td class="hide-sm">CS6246</td><td>Artificial Intelligence</td></tr>
+          <tr><td rowspan="3"><span class="kind Elective">PE 3</span><br><small class="muted">Any one</small></td><td class="hide-sm">CS6248</td><td>Database Management Systems</td><td class="num" rowspan="3">3</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3"><strong>3</strong></td><td class="num hide-sm" rowspan="3">40</td><td class="num hide-sm" rowspan="3">60</td><td class="num hide-sm" rowspan="3">-</td><td class="num hide-sm" rowspan="3">100</td></tr>
+          <tr><td class="hide-sm">CS6250</td><td>Virtual Reality</td></tr>
+          <tr><td class="hide-sm">CS6252</td><td>Machine Learning</td></tr>
+          <tr><td><span class="kind Elective">OE 1</span></td><td class="hide-sm">-</td><td>Any one from the List of OE 1 (Appendix-I)</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>3</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Project">PR 1</span></td><td class="hide-sm">CS6642</td><td>Project (Specialization Related)</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num"><strong>2</strong></td><td class="num hide-sm">-</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Practical">LC 3</span></td><td class="hide-sm">CS6542</td><td>Design Algorithm Lab</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num"><strong>2</strong></td><td class="num hide-sm">-</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td><td class="num hide-sm">100</td></tr>
+          <tr><td><span class="kind Theory">AC 2</span></td><td class="hide-sm">-</td><td>Any one from the List of AC 2 (Appendix-I)</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td><td class="num hide-sm">40</td><td class="num hide-sm">60</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td></tr>
+        </tbody><tfoot><tr><td colspan="3"><strong>Total</strong></td><td class="num"><strong>17</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>8</strong></td><td class="num"><strong>19</strong></td><td class="num hide-sm"><strong>240</strong></td><td class="num hide-sm"><strong>360</strong></td><td class="num hide-sm"><strong>200</strong></td><td class="num hide-sm"><strong>800</strong></td></tr></tfoot></table></div></div>
+      <div class="sem-block" id="sem3"><h3>Semester 3<span>15 credits · 200 marks</span></h3>
+        <div style="overflow-x:auto"><table class="course-table"><thead><tr><th>Type</th><th class="hide-sm">Code</th><th>Subject</th><th class="num" title="Lecture">L</th><th class="num" title="Tutorial">T</th><th class="num" title="Practical">P</th><th class="num">Credit</th><th class="num hide-sm" title="Internal Assessment">IA</th><th class="num hide-sm" title="End-Semester Assessment">EA</th><th class="num hide-sm" title="Practical Assessment">PA</th><th class="num hide-sm">Total</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3"><span class="kind Elective">PE 4*</span><br><small class="muted">Any one</small></td><td class="hide-sm">CS7241</td><td>Theory of Computation</td><td class="num" rowspan="3">3</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3">0</td><td class="num" rowspan="3"><strong>3</strong></td><td class="num hide-sm" rowspan="3">40</td><td class="num hide-sm" rowspan="3">60</td><td class="num hide-sm" rowspan="3">-</td><td class="num hide-sm" rowspan="3">100</td></tr>
+          <tr><td class="hide-sm">CS7243</td><td>Enterprise Java Technologies</td></tr>
+          <tr><td class="hide-sm">CS7245</td><td>Deep Learning</td></tr>
+          <tr><td><span class="kind Project">PR 2</span></td><td class="hide-sm">CS7641</td><td>Dissertation (Phase-I)</td><td class="num">0</td><td class="num">0</td><td class="num">24</td><td class="num"><strong>12</strong></td><td class="num hide-sm">-</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td><td class="num hide-sm">100</td></tr>
+        </tbody><tfoot><tr><td colspan="3"><strong>Total</strong></td><td class="num"><strong>3</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>24</strong></td><td class="num"><strong>15</strong></td><td class="num hide-sm"><strong>40</strong></td><td class="num hide-sm"><strong>60</strong></td><td class="num hide-sm"><strong>100</strong></td><td class="num hide-sm"><strong>200</strong></td></tr></tfoot></table></div><p class="small muted" style="padding:10px 20px">* Virtual/Online course, either offered by OUTR or available on a MOOCs platform (no physical class).</p></div>
+      <div class="sem-block" id="sem4"><h3>Semester 4<span>16 credits · 100 marks</span></h3>
+        <div style="overflow-x:auto"><table class="course-table"><thead><tr><th>Type</th><th class="hide-sm">Code</th><th>Subject</th><th class="num" title="Lecture">L</th><th class="num" title="Tutorial">T</th><th class="num" title="Practical">P</th><th class="num">Credit</th><th class="num hide-sm" title="Internal Assessment">IA</th><th class="num hide-sm" title="End-Semester Assessment">EA</th><th class="num hide-sm" title="Practical Assessment">PA</th><th class="num hide-sm">Total</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kind Project">PR 3</span></td><td class="hide-sm">CS7642</td><td>Dissertation (Phase-II)</td><td class="num">0</td><td class="num">0</td><td class="num">32</td><td class="num"><strong>16</strong></td><td class="num hide-sm">-</td><td class="num hide-sm">-</td><td class="num hide-sm">100</td><td class="num hide-sm">100</td></tr>
+        </tbody><tfoot><tr><td colspan="3"><strong>Total</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>32</strong></td><td class="num"><strong>16</strong></td><td class="num hide-sm"><strong>-</strong></td><td class="num hide-sm"><strong>-</strong></td><td class="num hide-sm"><strong>100</strong></td><td class="num hide-sm"><strong>100</strong></td></tr></tfoot></table></div></div>
+      </div>
+      <div class="sem-block"><h3>Credits and maximum marks<span>Total 68 credits · 1900 marks</span></h3>
+        <div style="overflow-x:auto"><table class="course-table"><thead><tr><th>Semester</th><th class="num">Credits</th><th class="num">Maximum marks</th></tr></thead><tbody>
+          <tr><td>Semester 1</td><td class="num">18</td><td class="num">800</td></tr><tr><td>Semester 2</td><td class="num">19</td><td class="num">800</td></tr>
+          <tr><td>Semester 3</td><td class="num">15</td><td class="num">200</td></tr><tr><td>Semester 4</td><td class="num">16</td><td class="num">100</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong>68</strong></td><td class="num"><strong>1900</strong></td></tr></tbody></table></div></div>
+      <script>
+        document.querySelectorAll('[data-sem]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            document.querySelectorAll('[data-sem]').forEach(function (c) { c.classList.toggle('active', c === b); });
+            for (var n = 1; n <= 4; n++) document.getElementById('sem' + n).style.display = (b.dataset.sem === 'all' || b.dataset.sem == n) ? '' : 'none';
+          });
+        });
+      </script>
+      <p class="small muted" style="margin-top:18px">Looking for the official syllabus booklet or regulations? See the <a href="downloads.html?cat=Syllabus" style="color:var(--orange);font-weight:bold">Downloads centre</a> or the
+        <a href="https://www.outr.ac.in/" target="_blank" rel="noopener" style="color:var(--orange);font-weight:bold">OUTR website ↗</a>.</p>
+    </div></section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-grid">
+
+            <div class="footer-col">
+                <h3>DEPARTMENT OF MCA</h3>
+
+                <p>
+                    School of Computer Sciences<br>
+                    Odisha University of Technology and Research, Bhubaneswar.
+                </p>
+
+                <p style="margin-top:15px">
+                    A student-developed academic information portal for the MCA department.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>ACADEMICS</h3>
+                <a href="about.html">About Department</a>
+                <a href="faculty.html">Faculty Directory</a>
+                <a href="programme.html">Programme &amp; Syllabus</a>
+                <a href="academics.html">Study Resources</a>
+                <a href="placements.html">Placements</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>STUDENT CORNER</h3>
+                <a href="notices.html">Notice Board</a>
+                <a href="events.html">Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="placements.html">Placement Information</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>IMPORTANT LINKS</h3>
+                <a href="https://www.outr.ac.in/">OUTR Official Website</a>
+                <a href="https://www.outr.ac.in/">University Information</a>
+                <a href="https://www.outr.ac.in/">Academic Calendar</a>
+                <a href="https://www.outr.ac.in/">Admission Information</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© <span id="year"></span> Department of MCA | OUTR Bhubaneswar</span>
+                <span>Designed using HTML, CSS & JavaScript</span>
+                <span>Academic Student Project</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        ↑
+    </button>
+
+
+        <!-- SCRIPTS -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/pages.js"></script>
+</body>
+
+</html>
