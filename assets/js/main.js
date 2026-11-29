@@ -72,20 +72,56 @@
     showSlide(0);
   }
 
-  /* ---------- 6. PLACEMENT SLIDER ---------- */
+  /* ---------- 6. PLACEMENT SLIDER (continuous) ---------- */
   const track = $("placementTrack");
   if (track) {
-    const cards = track.children; let pi = 0;
-    const visible = () => innerWidth <= 500 ? 1 : innerWidth <= 760 ? 2 : innerWidth <= 1000 ? 3 : 4;
-    window.movePlacement = function (d) {
-      const max = cards.length - visible(); pi += d;
-      if (pi > max) pi = 0; if (pi < 0) pi = max;
-      track.style.transform = `translateX(-${pi * (cards[0].offsetWidth + 18)}px)`;
-    };
-    setInterval(() => movePlacement(1), 1000);
-    addEventListener("resize", () => { pi = 0; track.style.transform = "translateX(0)"; });
-  }
+    const originals = Array.from(track.children);
+    originals.forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
 
+    track.style.transition = "none";
+    let pos = 0;
+    let setWidth = 0;
+    let paused = false;
+    const speed = 0.6;   // bigger = faster
+
+    const measure = () => {
+      setWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+    };
+    measure();
+
+    const wrap = () => {
+      if (pos >= setWidth) pos -= setWidth;
+      if (pos < 0) pos += setWidth;
+    };
+
+    const tick = () => {
+      if (!paused) {
+        pos += speed;
+        wrap();
+        track.style.transform = `translateX(${-pos}px)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    window.movePlacement = function (d) {
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      pos += d * step;
+      wrap();
+      track.style.transform = `translateX(${-pos}px)`;
+    };
+
+    track.addEventListener("mouseenter", () => (paused = true));
+    track.addEventListener("mouseleave", () => (paused = false));
+    track.addEventListener("touchstart", () => (paused = true), { passive: true });
+    track.addEventListener("touchend", () => (paused = false));
+
+    addEventListener("resize", measure);
+  }
  
 
 /* =========================================
