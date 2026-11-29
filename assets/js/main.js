@@ -86,7 +86,7 @@
     let pos = 0;
     let setWidth = 0;
     let paused = false;
-    const speed = 0.6;   // bigger = faster
+    const speed = 0.9;   // bigger = faster
 
     const measure = () => {
       setWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
