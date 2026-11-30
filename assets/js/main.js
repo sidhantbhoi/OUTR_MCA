@@ -52,9 +52,14 @@
   /* ---------- 5. HERO SLIDER ---------- */
   const slides = document.querySelectorAll(".hero-slide");
   if (slides.length) {
+    const heroEl = document.querySelector(".hero");
     const dots = document.querySelectorAll("#heroDots button");
     const content = document.querySelector(".hero-content");
-    let idx = 0, timer;
+    let idx = 0, timer, pausedHero = false;
+    const startTimer = () => {
+      clearInterval(timer);
+      if (!pausedHero) timer = setInterval(() => showSlide(idx + 1), 5000);
+    };
     window.showSlide = function (n) {
       idx = (n + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
@@ -65,10 +70,14 @@
       $("heroDescription").textContent = s[3];
       $("heroCount").textContent = `0${idx + 1} / 0${slides.length}`;
       content.classList.remove("animate"); void content.offsetWidth; content.classList.add("animate"); /* replay text animation */
-      clearInterval(timer); timer = setInterval(() => showSlide(idx + 1), 5000);
+      startTimer();
     };
     window.moveSlide = n => showSlide(idx + n);
     dots.forEach((d, i) => d.onclick = () => showSlide(i));
+    if (heroEl) {
+      heroEl.addEventListener("mouseenter", () => { pausedHero = true; clearInterval(timer); });
+      heroEl.addEventListener("mouseleave", () => { pausedHero = false; startTimer(); });
+    }
     showSlide(0);
   }
 
@@ -285,7 +294,13 @@ window.refreshNotices = () => { buildTicker(); renderNotices(activeCat); };
     document.querySelector(".navbar").classList.toggle("scrolled", scrollY > 80);
   });
   window.showAuth = function (which) {          /* login.html tabs */
-    ["loginPane", "registerPane"].forEach(id => $(id).classList.toggle("hidden", id !== which));
+    ["loginPane", "registerPane"].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.toggle("hidden", id !== which);
+    });
+    document.querySelectorAll(".auth-tabs .tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.pane === which);
+    });
   };
   document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => {
     if (innerWidth <= 760 && !a.textContent.includes("▾")) $("navLinks").classList.remove("show");
