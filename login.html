@@ -4,10 +4,10 @@
     <meta name="robots" content="noindex,follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Login | Department of MCA, OUTR Bhubaneswar</title>
-    <meta name="description" content="Student and Admin login and student registration for the MCA department portal.">
-    <meta property="og:title" content="Portal Login | MCA, OUTR Bhubaneswar">
-    <meta property="og:description" content="Student and Admin login and registration for the MCA department portal.">
+    <title>Login | Department of MCA, OUTR Bhubaneswar</title>
+    <meta name="description" content="Student login and registration for the MCA department portal.">
+    <meta property="og:title" content="Login | MCA, OUTR Bhubaneswar">
+    <meta property="og:description" content="Student login and registration for the MCA department portal.">
     <meta property="og:type" content="website">
     <!-- STYLES: base = original design, enhancements = glow/shadow/ticker/slider polish -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -135,6 +135,7 @@
         </div>
     </div>
 
+    
     <!-- NEWS TICKER (filled by main.js from NOTICES in data.js) -->
     <div class="ticker"><div class="container ticker-inner">
         <div class="ticker-label"><i></i><span>LATEST NEWS</span></div>
@@ -142,99 +143,30 @@
     </div></div>
 
     <section class="page-banner"><div class="container">
-        <div class="breadcrumb"><a href="index.html">Home</a> › Portal Login</div><h1>MCA Department Portal</h1></div></section>
-
+        <div class="breadcrumb"><a href="index.html">Home</a> › Login / Register</div><h1>Login / Register</h1></div></section>
+    
     <section class="section"><div class="container">
-      <div class="auth-shell">
-
-        <!-- LEFT BRANDING / ROLE INFO PANEL -->
-        <aside class="auth-aside">
-          <div>
-            <div class="auth-brand-row">
-              <img src="assets/images/logo_outr.png" alt="OUTR Emblem" onerror="this.style.display='none'">
-              <div>
-                <strong>DEPARTMENT OF MCA</strong>
-                <span>OUTR Bhubaneswar · School of Computer Sciences</span>
-              </div>
-            </div>
-
-            <span class="auth-role-pill" id="authRoleBadge">STUDENT PORTAL</span>
-            <h2 id="authRoleTitle">Student Access &amp; Registration</h2>
-            <p id="authRoleDesc">Sign in to view your personalized student dashboard, department notices, syllabus downloads, and academic updates.</p>
-
-            <ul class="auth-feature-list" id="authRoleList">
-              <li>Instant access to notices &amp; exam circulars</li>
-              <li>Download syllabus, question papers &amp; notes</li>
-              <li>Verified email registration for MCA students</li>
-            </ul>
-          </div>
-
-          <div class="auth-aside-foot">
-            Need portal assistance? <a href="contact.html">Contact Department Office →</a>
-          </div>
-        </aside>
-
-        <!-- RIGHT FORM PANEL -->
-        <div class="auth-main">
-          <span class="role-switcher-label">Select Portal Role</span>
-          <div class="role-switcher" role="tablist" aria-label="Portal role">
-            <button type="button" class="role-btn active" data-role="student" aria-selected="true">
-              <span>🎓</span>Student
-            </button>
-            <button type="button" class="role-btn" data-role="admin" aria-selected="false">
-              <span>🛡️</span>Admin
-            </button>
-          </div>
-
-          <div class="auth-tabs" id="authTabs">
-            <button type="button" class="tab active" data-pane="loginPane" onclick="showAuth('loginPane')">LOGIN</button>
-            <button type="button" class="tab" data-pane="registerPane" onclick="showAuth('registerPane')">REGISTER</button>
-          </div>
-
-          <div class="auth-role-note hidden" id="roleNote"></div>
-
-          <div id="loginPane">
-            <form id="loginForm">
-              <label for="lEmail">Email Address</label>
-              <input id="lEmail" type="email" autocomplete="email" placeholder="student@example.com" required>
-
-              <label for="lPass">Password</label>
-              <div class="pw-wrap">
-                <input id="lPass" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-                <button type="button" class="pw-toggle" data-target="lPass" aria-label="Show password">SHOW</button>
-              </div>
-
-              <div class="auth-row">
-                <span class="muted">Authorized department portal</span>
-                <a href="forgot-password.html" style="color:var(--orange);font-weight:bold">Forgot password?</a>
-              </div>
-
-              <button class="btn auth-submit" id="loginSubmitBtn" type="submit">SIGN IN AS STUDENT</button>
-            </form>
-            <div class="form-msg" role="status"></div>
-          </div>
-
-          <div id="registerPane" class="hidden">
-            <form id="registerForm">
-              <label for="rName">Full Name</label>
-              <input id="rName" autocomplete="name" placeholder="e.g. Subham Mohanty" required>
-
-              <label for="rEmail">Email Address</label>
-              <input id="rEmail" type="email" autocomplete="email" placeholder="student@example.com" required>
-
-              <label for="rPass">Password (minimum 8 characters)</label>
-              <div class="pw-wrap">
-                <input id="rPass" type="password" minlength="8" autocomplete="new-password" placeholder="Create a strong password" required>
-                <button type="button" class="pw-toggle" data-target="rPass" aria-label="Show password">SHOW</button>
-              </div>
-
-              <button class="btn auth-submit" id="regSubmitBtn" type="submit">CREATE ACCOUNT</button>
-            </form>
-            <div class="form-msg" role="status"></div>
-            <p class="small muted" style="margin-top:12px">A verification link will be sent to your email before first sign-in.</p>
-          </div>
+      <div class="form-card">
+        <div class="auth-tabs">
+          <button class="tab active" onclick="showAuth('loginPane')">LOGIN</button>
+          <button class="tab" onclick="showAuth('registerPane')">REGISTER</button>
         </div>
-
+        <div id="loginPane">
+          <form id="loginForm">
+            <label for="lEmail">Email</label><input id="lEmail" type="email" required>
+            <label for="lPass">Password</label><input id="lPass" type="password" required>
+            <button class="btn" type="submit">LOGIN</button>
+          </form><div class="form-msg"></div>
+        </div>
+        <div id="registerPane" class="hidden">
+          <form id="registerForm">
+            <label for="rName">Full Name</label><input id="rName" required>
+            <label for="rEmail">Email</label><input id="rEmail" type="email" required>
+            <label for="rPass">Password</label><input id="rPass" type="password" minlength="8" required>
+            <button class="btn" type="submit">CREATE ACCOUNT</button>
+          </form><div class="form-msg"></div>
+        </div>
+        <p class="small muted" style="margin-top:14px">Forgot your password? <a href="forgot-password.html" style="color:var(--orange);font-weight:bold">Reset it by email</a>.</p>
       </div>
     </div></section>
 
@@ -293,7 +225,7 @@
         <div class="footer-bottom">
             <div class="container">
                 <span>© <span id="year"></span> Department of MCA | OUTR Bhubaneswar</span>
-                <span>Designed using HTML, CSS &amp; JavaScript</span>
+                <span>Designed using HTML, CSS & JavaScript</span>
                 <span>Academic Student Project</span>
             </div>
         </div>
@@ -304,7 +236,7 @@
         ↑
     </button>
 
-
+    
     <!-- SCRIPTS: data first (editable content), then behaviour -->
     <script src="assets/js/data.js"></script>
     <script src="assets/js/config.js"></script>
