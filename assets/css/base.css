@@ -333,7 +333,8 @@ img {
     position: relative;
     overflow: hidden;
     background: #071d3b;
-    color: white
+    color: #ffffff;
+    text-align: left;
 }
 
 .hero-slide {
@@ -342,70 +343,76 @@ img {
     background-position: center;
     background-size: cover;
     opacity: 0;
-    transition: opacity 1s
+    transition: opacity 1s ease;
 }
 
 .hero-slide.active {
-    opacity: 1
+    opacity: 1;
 }
 
 .hero-overlay {
     position: absolute;
     inset: 0;
-    /* Lighter version (more transparent) */
+    z-index: 1;
     background: linear-gradient(90deg, #061b37cc 0%, #061b374d 60%, #061b371a 100%);
-
 }
 
+/* Aligns with your navbar container left edge */
 .hero-content {
     position: relative;
     z-index: 2;
-    padding-top: 110px;
-    max-width: 820px
+    width: 100%;
+    max-width: 1200px; /* Match your navbar/header container max-width */
+    margin: 0 auto;
+    padding: 110px 24px 0; /* Match your navbar/header left & right padding */
 }
 
 .hero-content .tag {
+    display: inline-block;
     color: #ffc07e;
     letter-spacing: 3px;
     font-size: 12px;
-    font-weight: bold
+    font-weight: bold;
 }
 
 .hero-content h2 {
     font-size: clamp(32px, 5vw, 55px);
     line-height: 1.15;
-    margin: 15px 0
+    margin: 15px 0;
+    max-width: 720px;
 }
 
 .hero-content p {
     max-width: 580px;
     color: #e0e8f4;
-    font-size: 15px
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .hero-buttons {
     margin-top: 23px;
     display: flex;
     gap: 10px;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .hero-dots {
     display: flex;
     gap: 8px;
-    margin-top: 28px
+    margin-top: 28px;
 }
 
 .hero-dots button {
     height: 4px;
     width: 24px;
     border: 0;
-    background: #ffffff70
+    background: #ffffff70;
+    cursor: pointer;
 }
 
 .hero-dots button.active {
     width: 42px;
-    background: var(--orange)
+    background: var(--orange, #f26522);
 }
 
 .hero-arrow {
@@ -414,18 +421,27 @@ img {
     bottom: 25px;
     z-index: 4;
     display: flex;
-    gap: 7px
+    gap: 7px;
 }
 
 .hero-arrow button {
     border: 1px solid #ffffff99;
     background: #ffffff25;
-    color: white;
+    color: #ffffff;
     width: 39px;
     height: 39px;
-    border-radius: 50%
+    border-radius: 50%;
+    cursor: pointer;
 }
 
+/* Mobile spacing adjustment */
+@media (max-width: 768px) {
+    .hero-content {
+        padding-top: 80px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
 
 /* =========================================
    PLACEMENT SLIDER - PREMIUM DESIGN
