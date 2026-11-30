@@ -22,3 +22,42 @@
     btn.textContent = session ? "DASHBOARD ↗" : "STUDENT LOGIN ↗";
     btn.onclick = () => location.href = session ? "dashboard.html" : "login.html";
   })();
+
+  /* LOGIN */
+  const lf = $("loginForm");
+  if (lf) lf.addEventListener("submit", async e => {
+    e.preventDefault(); if (!sb) return say(lf, NOT_READY);
+    say(lf, "Signing in...");
+    const { error } = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
+    if (error) return say(lf, "Login failed: " + nice(error.message));
+    const s = await getSession();
+    location.href = s.profile.role === "admin" ? "admin.html" : "dashboard.html";
+  });
+
+  /* REGISTER */
+  const rf = $("registerForm");
+  if (rf) rf.addEventListener("submit", async e => {
+    e.preventDefault(); if (!sb) return say(rf, NOT_READY);
+    say(rf, "Creating account...");
+    const { data, error } = await sb.auth.signUp({
+      email: $("rEmail").value.trim(), password: $("rPass").value,
+      options: { data: { full_name: $("rName").value.trim() } }   /* trigger copies this into profiles */
+    });
+    if (error) return say(rf, "Registration failed: " + nice(error.message));
+    if (data.session) location.href = "dashboard.html";
+    else say(rf, "Account created. Check your email to confirm, then log in.", true);
+  });
+
+  /* CONTACT / FEEDBACK -> saved in the "messages" table */
+  const cf = $("contactForm");
+  if (cf) cf.addEventListener("submit", async e => {
+    e.preventDefault(); if (!sb) return say(cf, NOT_READY);
+    if ($("cWebsite").value) return;                    /* honeypot: bots fill this hidden field */
+    say(cf, "Sending...");
+    const { error } = await sb.from("messages").insert({
+      name: $("cName").value.trim(), email: $("cEmail").value.trim(),
+      kind: $("cType").value, body: $("cMsg").value.trim() });
+    if (error) return say(cf, "Could not send: " + error.message);
+    cf.reset(); say(cf, "Thank you! Your message has been received.", true);
+  });
+})(); 
