@@ -1,19 +1,14 @@
 /* ==========================================================
-   AUTH.JS - login, role portal switcher, registration,
-   contact form, and navbar button state.
-   Compatible with existing Supabase backend (no schema changes).
+   AUTH.JS - login, registration, contact form, menu button.
    ========================================================== */
 (function () {
   const $ = id => document.getElementById(id);
-  const say = (form, text, good) => {
+  const say = (form, text, good) => {                 /* show a message under a form */
     const m = form.parentElement.querySelector(".form-msg");
-    if (!m) return;
-    m.style.color = good ? "#1d7a3a" : "#c65c16";
-    m.textContent = text;
+    m.style.color = good ? "#1d7a3a" : "#c65c16"; m.textContent = text;
   };
-  const nice = m => /rate limit|429/i.test(m)
-    ? "Too many attempts right now. Please wait a few minutes and try again, or contact the department office."
-    : m;
+  /* Turn technical Supabase errors into plain language */
+  const nice = m => /rate limit|429/i.test(m) ? "Too many attempts right now. Please wait a few minutes and try again, or contact the department office." : m;
   const NOT_READY = "Backend not connected yet: fill in assets/js/config.js (see README).";
 
   /* Menu button: "STUDENT LOGIN" -> "DASHBOARD" once logged in */
@@ -22,163 +17,47 @@
     btn.onclick = () => location.href =
       localStorage.getItem("loggedIn") === "1" ? "dashboard.html" : "login.html";
     if (!sb) return;
-    const { data: { session } } = await sb.auth.getSession();
+    const { data: { session } } = await sb.auth.getSession();   /* reads the browser, no database call */
     localStorage.setItem("loggedIn", session ? "1" : "0");
     btn.textContent = session ? "DASHBOARD ↗" : "STUDENT LOGIN ↗";
     btn.onclick = () => location.href = session ? "dashboard.html" : "login.html";
   })();
 
-  /* Password show/hide toggles */
-  document.querySelectorAll(".pw-toggle").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const inp = $(btn.dataset.target);
-      if (!inp) return;
-      const show = inp.type === "password";
-      inp.type = show ? "text" : "password";
-      btn.textContent = show ? "HIDE" : "SHOW";
-      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
-    });
-  });
-
-  /* Portal role switcher (Student / Admin) */
-  let selectedRole = "student";
-  const ROLE_INFO = {
-    student: {
-      badge: "STUDENT PORTAL",
-      title: "Student Access & Registration",
-      desc: "Sign in to view your personalized student dashboard, department notices, syllabus downloads, and academic updates.",
-      items: [
-        "Instant access to notices & exam circulars",
-        "Download syllabus, question papers & notes",
-        "Verified email registration for MCA students"
-      ],
-      btn: "SIGN IN AS STUDENT",
-      placeholder: "student@example.com",
-      note: ""
-    },
-    admin: {
-      badge: "ADMINISTRATOR CONSOLE",
-      title: "Department Admin Sign In",
-      desc: "Sign in with your administrator credentials to publish notices, manage faculty, courses, downloads, gallery, and user roles.",
-      items: [
-        "Full control over notices, events & gallery",
-        "Manage faculty directory, courses & placements",
-        "Review messages & oversee portal users"
-      ],
-      btn: "SIGN IN AS ADMIN",
-      placeholder: "admin@outr.ac.in",
-      note: "Admin access is restricted to authorized department administrators. Registration is only for student accounts."
-    }
-  };
-
-  function setPortalRole(role) {
-    if (role !== "admin") role = "student";
-    selectedRole = role;
-    const cfg = ROLE_INFO[role];
-    document.querySelectorAll(".role-btn").forEach(b => {
-      const on = b.dataset.role === role;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    if ($("authRoleBadge")) $("authRoleBadge").textContent = cfg.badge;
-    if ($("authRoleTitle")) $("authRoleTitle").textContent = cfg.title;
-    if ($("authRoleDesc")) $("authRoleDesc").textContent = cfg.desc;
-    if ($("authRoleList")) $("authRoleList").innerHTML = cfg.items.map(t => `<li>${t}</li>`).join("");
-    if ($("loginSubmitBtn")) $("loginSubmitBtn").textContent = cfg.btn;
-    if ($("lEmail")) $("lEmail").placeholder = cfg.placeholder;
-    const tabs = $("authTabs");
-    if (tabs) tabs.classList.toggle("hidden", role === "admin");
-    if (role === "admin" && window.showAuth) window.showAuth("loginPane");
-    const note = $("roleNote");
-    if (note) {
-      note.textContent = cfg.note;
-      note.classList.toggle("hidden", !cfg.note);
-    }
-  }
-
-  document.querySelectorAll(".role-btn").forEach(b => {
-    b.addEventListener("click", () => setPortalRole(b.dataset.role));
-  });
-
-  if (document.querySelector(".role-switcher")) {
-    const params = new URLSearchParams(location.search);
-    const reqRole = params.get("role");
-    const reqTab = params.get("tab");
-    if (reqRole) setPortalRole(reqRole);
-    if (reqTab === "register" && selectedRole === "student" && window.showAuth) window.showAuth("registerPane");
-  }
-
   /* LOGIN */
   const lf = $("loginForm");
   if (lf) lf.addEventListener("submit", async e => {
     e.preventDefault(); if (!sb) return say(lf, NOT_READY);
-    const btn = $("loginSubmitBtn");
-    if (btn) btn.disabled = true;
-    say(lf, "Signing in...", true);
-    const { error } = await sb.auth.signInWithPassword({
-      email: $("lEmail").value.trim(),
-      password: $("lPass").value
-    });
-    if (error) {
-      if (btn) btn.disabled = false;
-      return say(lf, "Login failed: " + nice(error.message));
-    }
-    localStorage.setItem("loggedIn", "1");
+    say(lf, "Signing in...");
+    const { error } = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
+    if (error) return say(lf, "Login failed: " + nice(error.message));
     const s = await getSession();
-    const role = (s && s.profile && s.profile.role) || "student";
-    if (role === "admin") {
-      location.href = "admin.html";
-      return;
-    }
-    if (selectedRole === "admin") {
-      say(lf, "Signed in as Student. This account does not have Admin privileges — opening Student Dashboard...", true);
-      setTimeout(() => { location.href = "dashboard.html"; }, 1400);
-      return;
-    }
-    location.href = "dashboard.html";
+    location.href = s.profile.role === "admin" ? "admin.html" : "dashboard.html";
   });
 
   /* REGISTER */
   const rf = $("registerForm");
   if (rf) rf.addEventListener("submit", async e => {
     e.preventDefault(); if (!sb) return say(rf, NOT_READY);
-    const btn = $("regSubmitBtn");
-    const fullName = $("rName").value.trim();
-    const email = $("rEmail").value.trim();
-    if (btn) btn.disabled = true;
-    say(rf, "Creating account...", true);
-    const emailRedirectTo = new URL("verify.html", location.href).href;
+    say(rf, "Creating account...");
     const { data, error } = await sb.auth.signUp({
-      email,
-      password: $("rPass").value,
-      options: {
-        data: { full_name: fullName },
-        emailRedirectTo
-      }
+      email: $("rEmail").value.trim(), password: $("rPass").value,
+      options: { data: { full_name: $("rName").value.trim() } }   /* trigger copies this into profiles */
     });
-    if (error) {
-      if (btn) btn.disabled = false;
-      return say(rf, "Registration failed: " + nice(error.message));
-    }
-    if (data.session) {
-      localStorage.setItem("loggedIn", "1");
-      location.href = "verify.html?verified=1";
-    } else {
-      location.href = `verify.html?sent=1&email=${encodeURIComponent(email)}&name=${encodeURIComponent(fullName)}`;
-    }
+    if (error) return say(rf, "Registration failed: " + nice(error.message));
+    if (data.session) location.href = "dashboard.html";
+    else say(rf, "Account created. Check your email to confirm, then log in.", true);
   });
 
   /* CONTACT / FEEDBACK -> saved in the "messages" table */
   const cf = $("contactForm");
   if (cf) cf.addEventListener("submit", async e => {
     e.preventDefault(); if (!sb) return say(cf, NOT_READY);
-    if ($("cWebsite").value) return;
+    if ($("cWebsite").value) return;                    /* honeypot: bots fill this hidden field */
     say(cf, "Sending...");
     const { error } = await sb.from("messages").insert({
       name: $("cName").value.trim(), email: $("cEmail").value.trim(),
-      kind: $("cType").value, body: $("cMsg").value.trim()
-    });
+      kind: $("cType").value, body: $("cMsg").value.trim() });
     if (error) return say(cf, "Could not send: " + error.message);
     cf.reset(); say(cf, "Thank you! Your message has been received.", true);
   });
-})();
+})(); 
