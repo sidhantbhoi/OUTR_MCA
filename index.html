@@ -184,8 +184,8 @@
     <header class="hero hero-showcase-wrap" id="home">
 
         <div class="hero-slide active" style="background-image:url('assets/images/OUTR_IMG.jpg')"></div>
-        <div class="hero-slide" style="background-image:url('assets/images/cse.jpg')"></div>
-        <div class="hero-slide" style="background-image:url('assets/images/software.jpg')"></div>
+        <div class="hero-slide" data-bg="assets/images/cse.jpg"></div>
+        <div class="hero-slide" data-bg="assets/images/software.jpg"></div>
 
         <div class="hero-overlay"></div>
 
@@ -764,14 +764,14 @@
     </button>
 
 
-    <!-- SCRIPTS: data first (editable content), then behaviour -->
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/config.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-    <script src="assets/js/supabase-client.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/auth.js"></script>
-    <script src="assets/js/content.js"></script>
+    <!-- SCRIPTS: instant local UI first, Supabase deferred after main UI -->
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/data.js"></script>
+    <script defer src="assets/js/main.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script defer src="assets/js/supabase-client.js"></script>
+    <script defer src="assets/js/auth.js"></script>
+    <script defer src="assets/js/content.js"></script>
 </body>
 
 </html>

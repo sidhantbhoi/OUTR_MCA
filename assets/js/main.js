@@ -108,6 +108,10 @@
     };
     window.showSlide = function (n) {
       idx = (n + slides.length) % slides.length;
+      const targetSlide = slides[idx];
+      if (targetSlide && targetSlide.dataset.bg && !targetSlide.style.backgroundImage) {
+        targetSlide.style.backgroundImage = `url('${targetSlide.dataset.bg}')`;
+      }
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("active", i === idx));
       syncTrackTab(idx);

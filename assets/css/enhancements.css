@@ -1349,13 +1349,11 @@ footer {
 .hero-showcase {
   width: 100%;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
   border-radius: 18px;
   padding: 18px 26px 16px;
   text-align: left;
   border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow: 0 20px 52px rgba(15, 42, 86, 0.14), 0 4px 16px rgba(37, 99, 235, 0.08);
-  animation: fadeUp 0.6s ease both;
 }
 
 .hero-main-grid {
@@ -1363,6 +1361,11 @@ footer {
   grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.92fr);
   gap: 22px;
   align-items: center;
+}
+
+.hero-left,
+.hero-right-dock {
+  min-width: 0;
 }
 
 .hero-top-meta {
@@ -1895,22 +1898,93 @@ body.dark .hero-stat-item span {
 
 @media(max-width:760px) {
   .hero.hero-showcase-wrap {
-    padding: 18px 0 24px;
+    height: auto;
+    min-height: 0;
+    padding: 12px 0 18px;
+  }
+
+  .hero-showcase-wrap .hero-slide {
+    transform: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .hero-showcase-container {
+    width: 94%;
   }
 
   .hero-showcase {
-    padding: 20px 16px 18px;
-    border-radius: 16px;
+    padding: 16px 14px 14px;
+    border-radius: 14px;
+    background: #ffffff;
   }
 
   .hero-uni-pill {
-    padding: 7px 12px;
+    padding: 5px 11px 5px 6px;
     border-radius: 12px;
+    max-width: 100%;
+  }
+
+  .hero-uni-pill img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hero-uni-text strong {
+    font-size: 11.5px;
+  }
+
+  .hero-uni-text span {
+    font-size: 10px;
+  }
+
+  .hero-showcase-title {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .hero-typing-pill {
+    min-width: 0;
+    width: 100%;
+    white-space: normal;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .hero-showcase-desc {
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+
+  .hero-actions-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-act-btn {
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 11.5px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-act-primary {
+    grid-column: 1 / -1;
+  }
+
+  .hero-right-dock {
+    padding: 11px 11px;
+  }
+
+  .hero-track-top {
+    flex-wrap: wrap;
   }
 
   .hero-stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 12px;
+    row-gap: 10px;
+    padding: 10px 8px;
   }
 
   .hero-stat-item:nth-child(2n) {
