@@ -1326,15 +1326,15 @@ footer {
   height: auto;
   min-height: 520px;
   padding: 46px 0 52px;
-  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 55%, #f8fafc 100%);
+  background: linear-gradient(135deg, #0d3a73 0%, #165196 55%, #1e64b0 100%);
   color: #0f172a;
 }
 
 .hero-showcase-wrap .hero-overlay {
   background:
-    radial-gradient(circle at 14% 22%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 86% 24%, rgba(99, 102, 241, 0.2) 0%, transparent 45%),
-    linear-gradient(180deg, rgba(224, 242, 254, 0.72) 0%, rgba(241, 245, 249, 0.62) 55%, rgba(255, 255, 255, 0.9) 100%);
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(37, 99, 235, 0.24) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(13, 56, 118, 0.44) 0%, rgba(22, 82, 160, 0.30) 55%, rgba(12, 48, 102, 0.48) 100%);
 }
 
 .hero-showcase-container {
@@ -1348,12 +1348,18 @@ footer {
 
 .hero-showcase {
   width: 100%;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.84);
   border-radius: 20px;
   padding: 36px 40px 28px;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 22px 56px rgba(15, 42, 86, 0.14), 0 4px 16px rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 60px rgba(6, 25, 58, 0.26), 0 4px 18px rgba(37, 99, 235, 0.14);
+}
+
+@media(min-width:761px) {
+  .hero-showcase {
+    backdrop-filter: blur(8px);
+  }
 }
 
 .hero-showcase-centered {
@@ -1663,7 +1669,7 @@ body.dark .hero-stat-item span {
   .hero-showcase {
     padding: 22px 16px 18px;
     border-radius: 16px;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.9);
   }
 
   .hero-showcase-title {
