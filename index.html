@@ -193,8 +193,10 @@
             <div class="hero-showcase">
 
                 <div class="hero-main-grid">
-                    <!-- LEFT: HEADLINE, DYNAMIC FOCUS & PRIMARY CTAS -->
+                    <!-- LEFT: KICKER, HEADLINE, DYNAMIC FOCUS & 2 CTAS -->
                     <div class="hero-left">
+                        <span class="hero-kicker">MCA · SCHOOL OF COMPUTER SCIENCES</span>
+
                         <h2 class="hero-showcase-title">
                             Department of <span class="hero-gradient-text">Computer Science &amp; Applications</span>
                         </h2>
@@ -203,22 +205,16 @@
                             Advancing <strong id="heroTyped">Next-Gen Cloud &amp; Distributed Architectures</strong><span class="hero-cursor" aria-hidden="true">|</span>
                         </div>
 
-                        <p class="hero-showcase-desc">
-                            Flagship Master of Computer Applications (MCA) programme under the School of Computer Sciences —
-                            blending algorithmic foundations, modern software engineering, and applied research.
-                        </p>
-
                         <div class="hero-actions-row">
-                            <a href="#notices" class="hero-act-btn hero-act-primary"><span>&gt;_</span> Interactive Hub</a>
-                            <a href="programme.html" class="hero-act-btn hero-act-secondary"><span>🎓</span> Academic Programs</a>
-                            <a href="about.html" class="hero-act-btn hero-act-tertiary"><span>🧭</span> Department Overview</a>
+                            <a href="programme.html" class="hero-act-btn hero-act-primary">Explore Programmes →</a>
+                            <a href="login.html" class="hero-act-btn hero-act-secondary">Portal Login</a>
                         </div>
                     </div>
 
-                    <!-- RIGHT: INTERACTIVE MCA TRACK EXPLORER & QUICK LAUNCH -->
-                    <aside class="hero-right-dock" aria-label="Interactive department explorer">
+                    <!-- RIGHT: CLEAN QUICK-LAUNCH CARD -->
+                    <aside class="hero-right-dock" aria-label="Quick portal navigation">
                         <div class="hero-dock-head">
-                            <span class="hero-dock-kicker"><i class="hero-live-pulse"></i> MCA EXPLORER</span>
+                            <span class="hero-dock-kicker"><i class="hero-live-pulse"></i> QUICK ACCESS</span>
                             <div class="hero-slide-switcher" id="heroDots" aria-label="Campus view selector">
                                 <button type="button" class="active" aria-label="Campus view 1" title="Main Campus"></button>
                                 <button type="button" aria-label="Campus view 2" title="Computer Labs"></button>
@@ -226,30 +222,23 @@
                             </div>
                         </div>
 
-                        <div class="hero-track-tabs" id="heroTrackTabs" role="tablist" aria-label="Academic focus areas">
-                            <button type="button" class="hero-track-tab active" data-track="0" role="tab" aria-selected="true">Cloud &amp; AI</button>
-                            <button type="button" class="hero-track-tab" data-track="1" role="tab" aria-selected="false">Full-Stack</button>
-                            <button type="button" class="hero-track-tab" data-track="2" role="tab" aria-selected="false">Research</button>
-                        </div>
-
-                        <div class="hero-track-card" id="heroTrackCard">
-                            <div class="hero-track-top">
-                                <strong id="heroTrackTitle">Distributed Systems &amp; AI Labs</strong>
-                                <span id="heroTrackBadge">Core Track</span>
-                            </div>
-                            <p id="heroTrackText">Hands-on training in cloud architectures, machine learning, DBMS, and scalable computing.</p>
-                            <div class="hero-track-tags" id="heroTrackTags">
-                                <span>Algorithms</span>
-                                <span>DBMS</span>
-                                <span>Cloud &amp; AI</span>
-                            </div>
-                        </div>
-
-                        <div class="hero-dock-links">
-                            <a href="notices.html"><span>📢</span> Notices</a>
-                            <a href="downloads.html"><span>📚</span> Syllabus</a>
-                            <a href="login.html"><span>🔐</span> Portal</a>
-                            <a href="placements.html"><span>💼</span> Careers</a>
+                        <div class="hero-quick-tiles">
+                            <a href="notices.html" class="hero-qtile">
+                                <span class="hero-qtile-ico">📢</span>
+                                <div><strong>Notices</strong><small>Latest circulars</small></div>
+                            </a>
+                            <a href="downloads.html" class="hero-qtile">
+                                <span class="hero-qtile-ico">📚</span>
+                                <div><strong>Syllabus</strong><small>PDFs &amp; papers</small></div>
+                            </a>
+                            <a href="faculty.html" class="hero-qtile">
+                                <span class="hero-qtile-ico">🎓</span>
+                                <div><strong>Faculty</strong><small>Staff directory</small></div>
+                            </a>
+                            <a href="placements.html" class="hero-qtile">
+                                <span class="hero-qtile-ico">💼</span>
+                                <div><strong>Placements</strong><small>Career cell</small></div>
+                            </a>
                         </div>
 
                         <a class="hero-latest-strip" href="notices.html" id="heroLatestLink">
@@ -271,11 +260,11 @@
                     </div>
                     <div class="hero-stat-item">
                         <strong>6+</strong>
-                        <span>CORE LABS &amp; AREAS</span>
+                        <span>CORE LABS</span>
                     </div>
                     <div class="hero-stat-item">
                         <strong>1993</strong>
-                        <span>MCA ESTABLISHED</span>
+                        <span>ESTABLISHED</span>
                     </div>
                 </div>
 
@@ -334,10 +323,18 @@
 
     <!-- ABOUT DEPARTMENT -->
 
-    <section class="section" id="about" style="background:white">
-        <div class="container about-grid">
+    <section class="section about-showcase" id="about">
+        <div class="container about-grid about-pro-grid">
 
-            <img class="about-image" src="assets/images/department.jpg" alt="University campus">
+            <div class="about-media-card">
+                <span class="about-media-badge">School of Computer Sciences · OUTR</span>
+                <img class="about-image" src="assets/images/department.jpg" alt="MCA Department students and faculty at OUTR Bhubaneswar" loading="lazy">
+                <div class="about-media-bar">
+                    <div><strong>1993</strong><span>Established</span></div>
+                    <div><strong>2 Years</strong><span>4 Semesters</span></div>
+                    <div><strong>OJEE</strong><span>Merit Entry</span></div>
+                </div>
+            </div>
 
             <div class="about-content">
 
@@ -346,37 +343,41 @@
                 <h2>Welcome to the Department of MCA</h2>
 
                 <p>
-                    Master in Computer Application is one of the oldest programs of the University. It was established
-                    in the year 1993, in College of Engineering and Technology under Orissa University of Agriculture
-                    and Technology. In the past 30 years, the program has developed manifold and undergone many changes
-                    such as from 3 years program to a 2 years program. The very fact that only the top rankers of the
-                    OJEE are eligible to study in this department speaks tons about the importance of the program in the
-                    state educational scenario.
-
+                    Established in 1993 at the erstwhile College of Engineering &amp; Technology (now OUTR), the Master
+                    of Computer Applications (MCA) is one of the university's flagship postgraduate programmes—evolving
+                    into a focused 2-year (4-semester) curriculum attracting top OJEE rank holders across Odisha.
                 </p>
 
                 <p>
-                    The programme focuses on computer applications, software
-                    development, programming, database systems and emerging
-                    areas of information technology.
+                    The department blends strong foundations in algorithms, software engineering, and database systems
+                    with hands-on computing labs, real-world team projects, and applied research.
                 </p>
 
-                <p>
-                    Students are encouraged to develop technical knowledge,
-                    analytical thinking, creativity and practical problem-solving
-                    abilities through academic and project-based learning.
-                </p>
-
-                <div class="about-points">
-                    <div class="point">✔ Technical Learning</div>
-                    <div class="point">✔ Practical Projects</div>
-                    <div class="point">✔ Research & Innovation</div>
-                    <div class="point">✔ Professional Development</div>
+                <div class="about-pillars">
+                    <div class="about-pillar">
+                        <span class="about-pillar-ico">💻</span>
+                        <div><strong>Technical Mastery</strong><small>Core CS &amp; modern stacks</small></div>
+                    </div>
+                    <div class="about-pillar">
+                        <span class="about-pillar-ico">🛠️</span>
+                        <div><strong>Applied Projects</strong><small>Real-world software labs</small></div>
+                    </div>
+                    <div class="about-pillar">
+                        <span class="about-pillar-ico">🔬</span>
+                        <div><strong>Research &amp; Innovation</strong><small>Seminars &amp; emerging tech</small></div>
+                    </div>
+                    <div class="about-pillar">
+                        <span class="about-pillar-ico">🚀</span>
+                        <div><strong>Career Readiness</strong><small>Industry &amp; placement prep</small></div>
+                    </div>
                 </div>
 
-                <a class="btn" href="https://www.outr.ac.in/" target="_blank" rel="noopener">
-                    UNIVERSITY WEBSITE ↗
-                </a>
+                <div class="about-actions">
+                    <a class="btn" href="about.html">EXPLORE DEPARTMENT →</a>
+                    <a class="btn-outline about-ext-btn" href="https://www.outr.ac.in/" target="_blank" rel="noopener">
+                        UNIVERSITY WEBSITE ↗
+                    </a>
+                </div>
 
             </div>
 
