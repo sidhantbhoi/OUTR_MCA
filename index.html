@@ -211,41 +211,60 @@
                         </div>
                     </div>
 
-                    <!-- RIGHT: CLEAN QUICK-LAUNCH CARD -->
-                    <aside class="hero-right-dock" aria-label="Quick portal navigation">
+                    <!-- RIGHT: OFFICIAL DEPARTMENT BULLETIN & PORTALS -->
+                    <aside class="hero-right-dock" aria-label="Department bulletin and official portals">
                         <div class="hero-dock-head">
-                            <span class="hero-dock-kicker"><i class="hero-live-pulse"></i> QUICK ACCESS</span>
-                            <div class="hero-slide-switcher" id="heroDots" aria-label="Campus view selector">
-                                <button type="button" class="active" aria-label="Campus view 1" title="Main Campus"></button>
-                                <button type="button" aria-label="Campus view 2" title="Computer Labs"></button>
-                                <button type="button" aria-label="Campus view 3" title="Software Hub"></button>
+                            <span class="hero-dock-kicker"><i class="hero-live-pulse"></i> DEPARTMENT BULLETIN</span>
+                            <div class="hero-dock-controls">
+                                <div class="hero-dock-switch" id="heroDockSwitch" role="tablist" aria-label="Bulletin view">
+                                    <button type="button" class="active" data-dock="notices" role="tab" aria-selected="true">Updates</button>
+                                    <button type="button" data-dock="portals" role="tab" aria-selected="false">Portals</button>
+                                </div>
+                                <div class="hero-slide-switcher" id="heroDots" aria-label="Campus view selector">
+                                    <button type="button" class="active" aria-label="Campus view 1" title="Main Campus"></button>
+                                    <button type="button" aria-label="Campus view 2" title="Computer Labs"></button>
+                                    <button type="button" aria-label="Campus view 3" title="Software Hub"></button>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="hero-quick-tiles">
-                            <a href="notices.html" class="hero-qtile">
-                                <span class="hero-qtile-ico">📢</span>
-                                <div><strong>Notices</strong><small>Latest circulars</small></div>
+                        <div class="hero-bulletin-list" id="heroBulletinNotices">
+                            <a href="notices.html" class="hero-bulletin-item">
+                                <span class="hero-bdate">26 NOV</span>
+                                <span class="hero-btitle">Examination schedule and academic updates for MCA students.</span>
+                                <span class="hero-bcat">Exam</span>
                             </a>
-                            <a href="downloads.html" class="hero-qtile">
-                                <span class="hero-qtile-ico">📚</span>
-                                <div><strong>Syllabus</strong><small>PDFs &amp; papers</small></div>
+                            <a href="notices.html" class="hero-bulletin-item">
+                                <span class="hero-bdate">24 NOV</span>
+                                <span class="hero-btitle">Important department announcements for students.</span>
+                                <span class="hero-bcat">Notice</span>
                             </a>
-                            <a href="faculty.html" class="hero-qtile">
-                                <span class="hero-qtile-ico">🎓</span>
-                                <div><strong>Faculty</strong><small>Staff directory</small></div>
-                            </a>
-                            <a href="placements.html" class="hero-qtile">
-                                <span class="hero-qtile-ico">💼</span>
-                                <div><strong>Placements</strong><small>Career cell</small></div>
+                            <a href="notices.html" class="hero-bulletin-item">
+                                <span class="hero-bdate">22 NOV</span>
+                                <span class="hero-btitle">Academic resources and course information.</span>
+                                <span class="hero-bcat">Academic</span>
                             </a>
                         </div>
 
-                        <a class="hero-latest-strip" href="notices.html" id="heroLatestLink">
-                            <span class="hero-latest-tag">LATEST</span>
-                            <span class="hero-latest-text" id="heroLatestNotice">Examination schedule and academic updates for MCA students.</span>
-                            <span class="hero-latest-go">→</span>
-                        </a>
+                        <div class="hero-official-portals hidden" id="heroBulletinPortals">
+                            <a href="https://www.outr.ac.in/" target="_blank" rel="noopener" class="hero-oportal">
+                                <strong>OUTR Official Website</strong><span>outr.ac.in ↗</span>
+                            </a>
+                            <a href="https://outr-erp.cet.edu.in/" target="_blank" rel="noopener" class="hero-oportal">
+                                <strong>OUTR ERP Portal</strong><span>Student login ↗</span>
+                            </a>
+                            <a href="https://results.cet.edu.in/" target="_blank" rel="noopener" class="hero-oportal">
+                                <strong>Examination Results</strong><span>results.cet.edu.in ↗</span>
+                            </a>
+                            <a href="https://fees.cet.edu.in/" target="_blank" rel="noopener" class="hero-oportal">
+                                <strong>Online Fee Payment</strong><span>fees.cet.edu.in ↗</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-dock-footer">
+                            <a href="notices.html">All Notices &amp; Circulars →</a>
+                            <a href="https://www.outr.ac.in/" target="_blank" rel="noopener">outr.ac.in ↗</a>
+                        </div>
                     </aside>
                 </div>
 
@@ -324,63 +343,67 @@
     <!-- ABOUT DEPARTMENT -->
 
     <section class="section about-showcase" id="about">
-        <div class="container about-grid about-pro-grid">
+        <div class="container about-shell-wrap">
+            <div class="about-card">
+                <div class="about-pro-grid">
 
-            <div class="about-media-card">
-                <span class="about-media-badge">School of Computer Sciences · OUTR</span>
-                <img class="about-image" src="assets/images/department.jpg" alt="MCA Department students and faculty at OUTR Bhubaneswar" loading="lazy">
-                <div class="about-media-bar">
-                    <div><strong>1993</strong><span>Established</span></div>
-                    <div><strong>2 Years</strong><span>4 Semesters</span></div>
-                    <div><strong>OJEE</strong><span>Merit Entry</span></div>
+                    <div class="about-media-wrap">
+                        <img class="about-image" src="assets/images/department.jpg" alt="MCA Department students and faculty at OUTR Bhubaneswar" loading="lazy">
+                        <div class="about-media-caption">
+                            <span>School of Computer Sciences · OUTR Bhubaneswar</span>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <span class="about-kicker">ABOUT DEPARTMENT · ESTD. 1993</span>
+
+                        <h2>Master of Computer Applications (MCA)</h2>
+
+                        <p>
+                            Established in 1993 at the erstwhile College of Engineering &amp; Technology (now OUTR), the
+                            MCA programme is one of the university's flagship postgraduate offerings—structured as a
+                            focused 2-year (4-semester) curriculum for top OJEE rank holders across Odisha.
+                        </p>
+
+                        <p>
+                            The department emphasizes algorithmic mastery, software engineering, database architecture,
+                            and cloud technologies through laboratory training, team projects, and applied research.
+                        </p>
+
+                        <div class="about-pillars">
+                            <div class="about-pillar">
+                                <span class="about-pillar-ico">💻</span>
+                                <div><strong>Core CS &amp; Systems</strong><small>Algorithms, OS &amp; DBMS</small></div>
+                            </div>
+                            <div class="about-pillar">
+                                <span class="about-pillar-ico">🛠️</span>
+                                <div><strong>Software Engineering</strong><small>Full-stack &amp; lab projects</small></div>
+                            </div>
+                            <div class="about-pillar">
+                                <span class="about-pillar-ico">🔬</span>
+                                <div><strong>Research &amp; Seminars</strong><small>AI, cloud &amp; dissertations</small></div>
+                            </div>
+                            <div class="about-pillar">
+                                <span class="about-pillar-ico">🚀</span>
+                                <div><strong>Industry Readiness</strong><small>Training &amp; placement prep</small></div>
+                            </div>
+                        </div>
+
+                        <div class="about-actions">
+                            <a class="hero-act-btn hero-act-primary" href="about.html">Explore Department →</a>
+                            <a class="hero-act-btn hero-act-secondary" href="https://www.outr.ac.in/" target="_blank" rel="noopener">OUTR Official Website ↗</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="about-meta-strip">
+                    <div><small>ESTABLISHED</small><strong>1993 (Legacy CET)</strong></div>
+                    <div><small>PROGRAMME</small><strong>2 Years · 4 Semesters</strong></div>
+                    <div><small>ADMISSION</small><strong>OJEE Merit Counselling</strong></div>
+                    <div><small>RECOGNITION</small><strong>AICTE &amp; UGC Approved</strong></div>
                 </div>
             </div>
-
-            <div class="about-content">
-
-                <small class="orange">ABOUT OUR DEPARTMENT</small>
-
-                <h2>Welcome to the Department of MCA</h2>
-
-                <p>
-                    Established in 1993 at the erstwhile College of Engineering &amp; Technology (now OUTR), the Master
-                    of Computer Applications (MCA) is one of the university's flagship postgraduate programmes—evolving
-                    into a focused 2-year (4-semester) curriculum attracting top OJEE rank holders across Odisha.
-                </p>
-
-                <p>
-                    The department blends strong foundations in algorithms, software engineering, and database systems
-                    with hands-on computing labs, real-world team projects, and applied research.
-                </p>
-
-                <div class="about-pillars">
-                    <div class="about-pillar">
-                        <span class="about-pillar-ico">💻</span>
-                        <div><strong>Technical Mastery</strong><small>Core CS &amp; modern stacks</small></div>
-                    </div>
-                    <div class="about-pillar">
-                        <span class="about-pillar-ico">🛠️</span>
-                        <div><strong>Applied Projects</strong><small>Real-world software labs</small></div>
-                    </div>
-                    <div class="about-pillar">
-                        <span class="about-pillar-ico">🔬</span>
-                        <div><strong>Research &amp; Innovation</strong><small>Seminars &amp; emerging tech</small></div>
-                    </div>
-                    <div class="about-pillar">
-                        <span class="about-pillar-ico">🚀</span>
-                        <div><strong>Career Readiness</strong><small>Industry &amp; placement prep</small></div>
-                    </div>
-                </div>
-
-                <div class="about-actions">
-                    <a class="btn" href="about.html">EXPLORE DEPARTMENT →</a>
-                    <a class="btn-outline about-ext-btn" href="https://www.outr.ac.in/" target="_blank" rel="noopener">
-                        UNIVERSITY WEBSITE ↗
-                    </a>
-                </div>
-
-            </div>
-
         </div>
     </section>
 
