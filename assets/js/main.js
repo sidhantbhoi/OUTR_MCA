@@ -49,7 +49,53 @@
   }
   buildTicker();
 
-  /* ---------- 5. HERO SLIDER & TYPING HIGHLIGHT ---------- */
+  /* ---------- 5. HERO SLIDER, EXPLORER TRACKS & TYPING HIGHLIGHT ---------- */
+  const trackData = [
+    {
+      title: "Distributed Systems & AI Labs",
+      badge: "Core Track",
+      text: "Hands-on training in cloud architectures, machine learning, DBMS, and scalable computing.",
+      tags: ["Algorithms", "DBMS", "Cloud & AI"]
+    },
+    {
+      title: "Full-Stack & Software Engineering",
+      badge: "Applied Dev",
+      text: "Production web technologies, APIs, operating systems, and semester-long team software projects.",
+      tags: ["Java & Python", "Web Tech", "DevOps"]
+    },
+    {
+      title: "Research, Seminars & Innovation",
+      badge: "MCA Final Year",
+      text: "Faculty-guided dissertations, IEEE-aligned technical seminars, and industry placement readiness.",
+      tags: ["Minor Project", "Dissertation", "Placements"]
+    }
+  ];
+
+  const syncTrackTab = i => {
+    const tTabs = document.querySelectorAll("#heroTrackTabs .hero-track-tab");
+    if (!tTabs.length) return;
+    const item = trackData[i % trackData.length];
+    tTabs.forEach((b, bi) => {
+      const on = bi === (i % trackData.length);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if ($("heroTrackTitle")) $("heroTrackTitle").textContent = item.title;
+    if ($("heroTrackBadge")) $("heroTrackBadge").textContent = item.badge;
+    if ($("heroTrackText")) $("heroTrackText").textContent = item.text;
+    if ($("heroTrackTags")) {
+      $("heroTrackTags").innerHTML = item.tags.map(t => `<span>${esc(t)}</span>`).join("");
+    }
+  };
+
+  document.querySelectorAll("#heroTrackTabs .hero-track-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const n = Number(btn.dataset.track || 0);
+      syncTrackTab(n);
+      if (window.showSlide) window.showSlide(n);
+    });
+  });
+
   const slides = document.querySelectorAll(".hero-slide");
   if (slides.length) {
     const heroEl = document.querySelector(".hero");
@@ -64,6 +110,7 @@
       idx = (n + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      syncTrackTab(idx);
       const s = typeof SLIDES !== "undefined" ? SLIDES[idx] : null;
       if (s && $("heroTag")) $("heroTag").textContent = s[0];
       if (s && $("heroTitle")) $("heroTitle").innerHTML = `${s[1]}<br><span class="accent">${s[2]}</span>`;
@@ -104,11 +151,11 @@
         return setTimeout(stepType, 42);
       } else {
         cIdx--;
-        typedEl.textContent = word.slice(0, Math.max(0, cIdx));
-        if (cIdx <= 0) {
+        typedEl.textContent = word.slice(0, Math.max(2, cIdx));
+        if (cIdx <= 2) {
           deleting = false;
           pIdx = (pIdx + 1) % phrases.length;
-          return setTimeout(stepType, 350);
+          return setTimeout(stepType, 260);
         }
         return setTimeout(stepType, 24);
       }
@@ -299,11 +346,18 @@ window.showAllNotices = () => {
     if (allTab) allTab.click();
 };
 
+function syncHeroLatestNotice() {
+    const el = $("heroLatestNotice");
+    if (!el || typeof NOTICES === "undefined" || !NOTICES.length) return;
+    el.textContent = NOTICES[0].title;
+}
+
 // Initial rendering
 renderNotices();
+syncHeroLatestNotice();
 
 // Called by content.js when database notices arrive
-window.refreshNotices = () => { buildTicker(); renderNotices(activeCat); };
+window.refreshNotices = () => { buildTicker(); renderNotices(activeCat); syncHeroLatestNotice(); };
 
 
 

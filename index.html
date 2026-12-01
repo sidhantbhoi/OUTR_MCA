@@ -192,33 +192,82 @@
         <div class="container hero-showcase-container">
             <div class="hero-showcase">
 
-                <div class="hero-uni-pill">
-                    <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
-                    <div class="hero-uni-text">
-                        <strong>Odisha University of Technology &amp; Research</strong>
-                        <span>Techno Campus, Ghatikia, Bhubaneswar • Estd. 1981</span>
+                <div class="hero-main-grid">
+                    <!-- LEFT: BRANDING, HEADLINE, DYNAMIC FOCUS & PRIMARY CTAS -->
+                    <div class="hero-left">
+                        <div class="hero-top-meta">
+                            <div class="hero-uni-pill">
+                                <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
+                                <div class="hero-uni-text">
+                                    <strong>Odisha University of Technology &amp; Research</strong>
+                                    <span>Techno Campus, Ghatikia, Bhubaneswar • Estd. 1981</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 class="hero-showcase-title">
+                            Department of <span class="hero-gradient-text">Computer Science &amp; Applications</span>
+                        </h2>
+
+                        <div class="hero-typing-pill">
+                            Advancing <strong id="heroTyped">Next-Gen Cloud &amp; Distributed Architectures</strong><span class="hero-cursor" aria-hidden="true">|</span>
+                        </div>
+
+                        <p class="hero-showcase-desc">
+                            Flagship Master of Computer Applications (MCA) programme under the School of Computer Sciences —
+                            blending algorithmic foundations, modern software engineering, and applied research.
+                        </p>
+
+                        <div class="hero-actions-row">
+                            <a href="#notices" class="hero-act-btn hero-act-primary"><span>&gt;_</span> Interactive Hub</a>
+                            <a href="programme.html" class="hero-act-btn hero-act-secondary"><span>🎓</span> Academic Programs</a>
+                            <a href="about.html" class="hero-act-btn hero-act-tertiary"><span>🧭</span> Department Overview</a>
+                        </div>
                     </div>
-                </div>
 
-                <h2 class="hero-showcase-title">
-                    Department of<br>
-                    <span class="hero-gradient-text">Computer Science &amp; Applications</span>
-                </h2>
+                    <!-- RIGHT: INTERACTIVE MCA TRACK EXPLORER & QUICK LAUNCH -->
+                    <aside class="hero-right-dock" aria-label="Interactive department explorer">
+                        <div class="hero-dock-head">
+                            <span class="hero-dock-kicker"><i class="hero-live-pulse"></i> MCA EXPLORER</span>
+                            <div class="hero-slide-switcher" id="heroDots" aria-label="Campus view selector">
+                                <button type="button" class="active" aria-label="Campus view 1" title="Main Campus"></button>
+                                <button type="button" aria-label="Campus view 2" title="Computer Labs"></button>
+                                <button type="button" aria-label="Campus view 3" title="Software Hub"></button>
+                            </div>
+                        </div>
 
-                <div class="hero-typing-pill">
-                    Advancing <strong id="heroTyped">Next-Gen Cloud &amp; Distributed Architectures</strong><span class="hero-cursor" aria-hidden="true">|</span>
-                </div>
+                        <div class="hero-track-tabs" id="heroTrackTabs" role="tablist" aria-label="Academic focus areas">
+                            <button type="button" class="hero-track-tab active" data-track="0" role="tab" aria-selected="true">Cloud &amp; AI</button>
+                            <button type="button" class="hero-track-tab" data-track="1" role="tab" aria-selected="false">Full-Stack</button>
+                            <button type="button" class="hero-track-tab" data-track="2" role="tab" aria-selected="false">Research</button>
+                        </div>
 
-                <p class="hero-showcase-desc">
-                    Pioneering computer science education, scientific inquiry, and technological leadership for the
-                    Master of Computer Applications (MCA) programme. Equipping students with robust engineering
-                    fundamentals, algorithmic mastery, and applied software competence.
-                </p>
+                        <div class="hero-track-card" id="heroTrackCard">
+                            <div class="hero-track-top">
+                                <strong id="heroTrackTitle">Distributed Systems &amp; AI Labs</strong>
+                                <span id="heroTrackBadge">Core Track</span>
+                            </div>
+                            <p id="heroTrackText">Hands-on training in cloud architectures, machine learning, DBMS, and scalable computing.</p>
+                            <div class="hero-track-tags" id="heroTrackTags">
+                                <span>Algorithms</span>
+                                <span>DBMS</span>
+                                <span>Cloud &amp; AI</span>
+                            </div>
+                        </div>
 
-                <div class="hero-actions-row">
-                    <a href="#notices" class="hero-act-btn hero-act-primary"><span>&gt;_</span> Interactive Hub</a>
-                    <a href="programme.html" class="hero-act-btn hero-act-secondary"><span>🎓</span> Academic Programs</a>
-                    <a href="about.html" class="hero-act-btn hero-act-tertiary"><span>🧭</span> Department Overview</a>
+                        <div class="hero-dock-links">
+                            <a href="notices.html"><span>📢</span> Notices</a>
+                            <a href="downloads.html"><span>📚</span> Syllabus</a>
+                            <a href="login.html"><span>🔐</span> Portal</a>
+                            <a href="placements.html"><span>💼</span> Careers</a>
+                        </div>
+
+                        <a class="hero-latest-strip" href="notices.html" id="heroLatestLink">
+                            <span class="hero-latest-tag">LATEST</span>
+                            <span class="hero-latest-text" id="heroLatestNotice">Examination schedule and academic updates for MCA students.</span>
+                            <span class="hero-latest-go">→</span>
+                        </a>
+                    </aside>
                 </div>
 
                 <div class="hero-stats-bar" aria-label="Department highlights">
