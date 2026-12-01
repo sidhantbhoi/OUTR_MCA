@@ -17,8 +17,8 @@ window.SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXB
 
   /* If Supabase falls back to the Site URL (index.html) instead of verify.html or reset-password.html,
      forward the auth parameters before supabase-client.js parses and strips them. */
-  var page = (location.pathname.replace(/\/+$/, "").split("/").pop() || "index.html").toLowerCase().replace(/\.html$/, "");
-  if (page !== "verify" && page !== "reset-password") {
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page !== "verify.html" && page !== "reset-password.html") {
     var h = location.hash || "", q = location.search || "", both = h + "&" + q;
     if (/type=recovery/i.test(both)) {
       location.replace("reset-password.html" + q + h);
