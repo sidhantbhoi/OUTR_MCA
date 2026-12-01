@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
 
-# Private pages (login, dashboards, password reset) carry a "noindex" tag, so search engines
-# drop them without needing to be blocked here.
-
 Sitemap: https://outr-mca.pages.dev/sitemap.xml
+
