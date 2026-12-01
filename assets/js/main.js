@@ -303,45 +303,11 @@ window.showAllNotices = () => {
     if (allTab) allTab.click();
 };
 
-function syncHeroLatestNotice() {
-    const box = $("heroBulletinNotices");
-    if (box && typeof NOTICES !== "undefined" && NOTICES.length) {
-        box.innerHTML = NOTICES.slice(0, 3).map(n => {
-            const href = /^https?:\/\//i.test(n.link || "") ? n.link : "notices.html";
-            const target = /^https?:\/\//i.test(n.link || "") ? ' target="_blank" rel="noopener"' : "";
-            return `<a href="${esc(href)}"${target} class="hero-bulletin-item">
-                <span class="hero-bdate">${esc(n.day)} ${esc(n.month)}</span>
-                <span class="hero-btitle">${esc(n.title)}</span>
-                <span class="hero-bcat">${esc(n.type || "Notice")}</span>
-            </a>`;
-        }).join("");
-    }
-    const el = $("heroLatestNotice");
-    if (el && typeof NOTICES !== "undefined" && NOTICES.length) {
-        el.textContent = NOTICES[0].title;
-    }
-}
-
-document.querySelectorAll("#heroDockSwitch button").forEach(btn => {
-    btn.addEventListener("click", () => {
-        const mode = btn.dataset.dock;
-        document.querySelectorAll("#heroDockSwitch button").forEach(b => {
-            const on = b === btn;
-            b.classList.toggle("active", on);
-            b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        const nBox = $("heroBulletinNotices"), pBox = $("heroBulletinPortals");
-        if (nBox) nBox.classList.toggle("hidden", mode !== "notices");
-        if (pBox) pBox.classList.toggle("hidden", mode !== "portals");
-    });
-});
-
 // Initial rendering
 renderNotices();
-syncHeroLatestNotice();
 
 // Called by content.js when database notices arrive
-window.refreshNotices = () => { buildTicker(); renderNotices(activeCat); syncHeroLatestNotice(); };
+window.refreshNotices = () => { buildTicker(); renderNotices(activeCat); };
 
 
 
