@@ -36,14 +36,33 @@
     if (!window.sb) { $("rpWait").classList.add("hidden"); say(out, NOT_READY); }
     else {
       const hash = window.__RECOVERY_HASH || location.hash || "";
-      if (/error=|error_code=/.test(hash)) showBad();                          /* expired or already-used link */
-      sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") showForm(); });
-      /* Fallback: the event can fire before this script listens, so also check for a session */
-      setTimeout(async () => {
-        if (shown) return;
-        const { data: { session } } = await sb.auth.getSession();
-        if (session && /type=recovery/.test(hash)) showForm(); else showBad();
-      }, 1800);
+      const params = new URLSearchParams(location.search || "");
+      const tokenHash = params.get("token_hash");
+      const code = params.get("code");
+      if (/error=|error_code=/.test(hash) || params.get("error")) showBad();   /* expired or already-used link */
+      sb.auth.onAuthStateChange((ev, session) => {
+        if (ev === "PASSWORD_RECOVERY" || ((ev === "INITIAL_SESSION" || ev === "SIGNED_IN") && session && /type=recovery/.test(hash))) {
+          showForm();
+        }
+      });
+      (async () => {
+        if (tokenHash && (params.get("type") || "recovery") === "recovery") {
+          const { data, error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+          if (error) return showBad();
+          if (data && (data.session || data.user)) return showForm();
+        }
+        if (code) {
+          const { data } = await sb.auth.exchangeCodeForSession(code);
+          if (data && data.session) return showForm();
+        }
+        for (let i = 0; i < 8; i++) {
+          if (shown) return;
+          const { data: { session } } = await sb.auth.getSession();
+          if (session && (/type=recovery/.test(hash) || code || tokenHash)) return showForm();
+          await new Promise(r => setTimeout(r, 350));
+        }
+        if (!shown) showBad();
+      })();
 
       rf.addEventListener("submit", async e => {
         e.preventDefault();

@@ -179,9 +179,9 @@
     </div>
 
 
-    <!-- HERO SLIDER -->
+    <!-- HERO SECTION -->
 
-    <header class="hero" id="home">
+    <header class="hero hero-showcase-wrap" id="home">
 
         <div class="hero-slide active" style="background-image:url('assets/images/OUTR_IMG.jpg')"></div>
         <div class="hero-slide" style="background-image:url('assets/images/cse.jpg')"></div>
@@ -189,35 +189,58 @@
 
         <div class="hero-overlay"></div>
 
-        <div class="container hero-content">
+        <div class="container hero-showcase-container">
+            <div class="hero-showcase">
 
-            <div class="tag" id="heroTag">SCHOOL OF COMPUTER SCIENCES</div>
+                <div class="hero-uni-pill">
+                    <img src="assets/images/logo_outr.png" alt="OUTR Logo" onerror="this.style.display='none'">
+                    <div class="hero-uni-text">
+                        <strong>Odisha University of Technology &amp; Research</strong>
+                        <span>Techno Campus, Ghatikia, Bhubaneswar • Estd. 1981</span>
+                    </div>
+                </div>
 
-            <h2 id="heroTitle">DEPARTMENT OF<br><span class="accent">MASTER OF COMPUTER APPLICATIONS</span></h2>
+                <h2 class="hero-showcase-title">
+                    Department of<br>
+                    <span class="hero-gradient-text">Computer Science &amp; Applications</span>
+                </h2>
 
-            <p id="heroDescription">
-                Welcome to the MCA Department of Odisha University of Technology
-                and Research, Bhubaneswar. Explore academic excellence,
-                innovation and technological learning.
-            </p>
+                <div class="hero-typing-pill">
+                    Advancing <strong id="heroTyped">Next-Gen Cloud &amp; Distributed Architectures</strong><span class="hero-cursor" aria-hidden="true">|</span>
+                </div>
 
-            <div class="hero-buttons">
-                <a href="about.html" class="btn">EXPLORE DEPARTMENT</a>
-                <a href="academics.html" class="btn" style="background:white;color:#092b55">ACADEMICS</a>
+                <p class="hero-showcase-desc">
+                    Pioneering computer science education, scientific inquiry, and technological leadership for the
+                    Master of Computer Applications (MCA) programme. Equipping students with robust engineering
+                    fundamentals, algorithmic mastery, and applied software competence.
+                </p>
+
+                <div class="hero-actions-row">
+                    <a href="#notices" class="hero-act-btn hero-act-primary"><span>&gt;_</span> Interactive Hub</a>
+                    <a href="programme.html" class="hero-act-btn hero-act-secondary"><span>🎓</span> Academic Programs</a>
+                    <a href="about.html" class="hero-act-btn hero-act-tertiary"><span>🧭</span> Department Overview</a>
+                </div>
+
+                <div class="hero-stats-bar" aria-label="Department highlights">
+                    <div class="hero-stat-item">
+                        <strong>30+</strong>
+                        <span>YEARS OF LEGACY</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <strong>4</strong>
+                        <span>MCA SEMESTERS</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <strong>6+</strong>
+                        <span>CORE LABS &amp; AREAS</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <strong>1993</strong>
+                        <span>MCA ESTABLISHED</span>
+                    </div>
+                </div>
+
             </div>
-
-            <div class="hero-dots" id="heroDots">
-                <button class="active" aria-label="Show slide 1"></button>
-                <button aria-label="Show slide 2"></button>
-                <button aria-label="Show slide 3"></button>
-            </div>
-
-        </div>
-
-        <div class="hero-count" id="heroCount">01 / 03</div>
-        <div class="hero-arrow">
-            <button aria-label="Previous slide" onclick="moveSlide(-1)">❮</button>
-            <button aria-label="Next slide" onclick="moveSlide(1)">❯</button>
         </div>
 
     </header>

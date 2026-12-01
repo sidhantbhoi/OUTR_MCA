@@ -49,39 +49,76 @@
   }
   buildTicker();
 
-  /* ---------- 5. HERO SLIDER ---------- */
+  /* ---------- 5. HERO SLIDER & TYPING HIGHLIGHT ---------- */
   const slides = document.querySelectorAll(".hero-slide");
   if (slides.length) {
+    const heroEl = document.querySelector(".hero");
     const dots = document.querySelectorAll("#heroDots button");
     const content = document.querySelector(".hero-content");
-    let idx = 0, timer;
+    let idx = 0, timer, pausedHero = false;
+    const startTimer = () => {
+      clearInterval(timer);
+      if (!pausedHero) timer = setInterval(() => showSlide(idx + 1), 5000);
+    };
     window.showSlide = function (n) {
       idx = (n + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-      const s = SLIDES[idx];
-      $("heroTag").textContent = s[0];
-      $("heroTitle").innerHTML = `${s[1]}<br><span class="accent">${s[2]}</span>`;
-      $("heroDescription").textContent = s[3];
-      $("heroCount").textContent = `0${idx + 1} / 0${slides.length}`;
-      content.classList.remove("animate"); void content.offsetWidth; content.classList.add("animate"); /* replay text animation */
-      clearInterval(timer); timer = setInterval(() => showSlide(idx + 1), 5000);
+      const s = typeof SLIDES !== "undefined" ? SLIDES[idx] : null;
+      if (s && $("heroTag")) $("heroTag").textContent = s[0];
+      if (s && $("heroTitle")) $("heroTitle").innerHTML = `${s[1]}<br><span class="accent">${s[2]}</span>`;
+      if (s && $("heroDescription")) $("heroDescription").textContent = s[3];
+      if ($("heroCount")) $("heroCount").textContent = `0${idx + 1} / 0${slides.length}`;
+      if (content) {
+        content.classList.remove("animate"); void content.offsetWidth; content.classList.add("animate");
+      }
+      startTimer();
     };
     window.moveSlide = n => showSlide(idx + n);
     dots.forEach((d, i) => d.onclick = () => showSlide(i));
+    if (heroEl) {
+      heroEl.addEventListener("mouseenter", () => { pausedHero = true; clearInterval(timer); });
+      heroEl.addEventListener("mouseleave", () => { pausedHero = false; startTimer(); });
+    }
     showSlide(0);
+  }
+
+  const typedEl = $("heroTyped");
+  if (typedEl) {
+    const phrases = [
+      "Next-Gen Cloud & Distributed Architectures",
+      "Artificial Intelligence & Machine Learning",
+      "Full-Stack Software Engineering",
+      "Algorithms, Systems & Applied Research"
+    ];
+    let pIdx = 0, cIdx = phrases[0].length, deleting = false;
+    const stepType = () => {
+      const word = phrases[pIdx];
+      if (!deleting) {
+        cIdx++;
+        typedEl.textContent = word.slice(0, cIdx);
+        if (cIdx >= word.length) {
+          deleting = true;
+          return setTimeout(stepType, 2200);
+        }
+        return setTimeout(stepType, 42);
+      } else {
+        cIdx--;
+        typedEl.textContent = word.slice(0, Math.max(0, cIdx));
+        if (cIdx <= 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+          return setTimeout(stepType, 350);
+        }
+        return setTimeout(stepType, 24);
+      }
+    };
+    setTimeout(() => { deleting = true; stepType(); }, 2600);
   }
 
   /* ---------- 6. PLACEMENT SLIDER (continuous) ---------- */
   const track = $("placementTrack");
   if (track) {
-    const originals = Array.from(track.children);
-    originals.forEach(card => {
-      const clone = card.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
-    });
-
     track.style.transition = "none";
     let pos = 0;
     let setWidth = 0;
@@ -89,17 +126,38 @@
     const speed = 0.9;   // bigger = faster
 
     const measure = () => {
-      setWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+      const count = Number(track.dataset.origCount || 0);
+      if (count > 0 && track.children[count]) {
+        setWidth = track.children[count].offsetLeft - track.children[0].offsetLeft;
+      } else {
+        setWidth = track.scrollWidth / 2;
+      }
     };
-    measure();
+
+    const prepareTrack = () => {
+      track.querySelectorAll("[data-clone='1']").forEach(el => el.remove());
+      const originals = Array.from(track.children);
+      track.dataset.origCount = String(originals.length);
+      originals.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("data-clone", "1");
+        track.appendChild(clone);
+      });
+      pos = 0;
+      measure();
+    };
+    prepareTrack();
+    window.refreshPlacements = prepareTrack;
 
     const wrap = () => {
+      if (!setWidth) return;
       if (pos >= setWidth) pos -= setWidth;
       if (pos < 0) pos += setWidth;
     };
 
     const tick = () => {
-      if (!paused) {
+      if (!paused && setWidth > 0) {
         pos += speed;
         wrap();
         track.style.transform = `translateX(${-pos}px)`;
@@ -109,6 +167,7 @@
     requestAnimationFrame(tick);
 
     window.movePlacement = function (d) {
+      if (track.children.length < 2) return;
       const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
       pos += d * step;
       wrap();
@@ -220,10 +279,10 @@ function renderNotices(cat = "All") {
     });
 }
 
-// Category tab filtering
-document.querySelectorAll(".tab").forEach(tab => {
+// Category tab filtering (scoped to notice tabs so auth/other .tab buttons are untouched)
+document.querySelectorAll("#noticeTabs .tab").forEach(tab => {
     tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(t => {
+        document.querySelectorAll("#noticeTabs .tab").forEach(t => {
             t.classList.remove("active");
         });
 
@@ -281,11 +340,19 @@ window.refreshNotices = () => { buildTicker(); renderNotices(activeCat); };
 
   /* ---------- 11. NAVBAR SHADOW, BACK-TO-TOP, TAB SWITCH, YEAR ---------- */
   addEventListener("scroll", () => {
-    $("topButton").classList.toggle("show", scrollY > 350);
-    document.querySelector(".navbar").classList.toggle("scrolled", scrollY > 80);
+    const topBtn = $("topButton");
+    const navBar = document.querySelector(".navbar");
+    if (topBtn) topBtn.classList.toggle("show", scrollY > 350);
+    if (navBar) navBar.classList.toggle("scrolled", scrollY > 80);
   });
   window.showAuth = function (which) {          /* login.html tabs */
-    ["loginPane", "registerPane"].forEach(id => $(id).classList.toggle("hidden", id !== which));
+    ["loginPane", "registerPane"].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.toggle("hidden", id !== which);
+    });
+    document.querySelectorAll(".auth-tabs .tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.pane === which);
+    });
   };
   document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => {
     if (innerWidth <= 760 && !a.textContent.includes("▾")) $("navLinks").classList.remove("show");

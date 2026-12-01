@@ -49,5 +49,6 @@
     track.innerHTML = placements.map(p => `<div class="placement-card">
       <div class="company-logo">${esc((p.company || "?").charAt(0).toUpperCase())}</div>
       <h3>${esc(p.company)}</h3><p>${esc(p.sector)}</p><strong>${esc(p.tagline)}</strong></div>`).join("");
+    if (window.refreshPlacements) window.refreshPlacements();
   }
 })();
