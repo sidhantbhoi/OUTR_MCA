@@ -1,48 +1,115 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
+    <!-- Essential Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Department of MCA, OUTR Bhubaneswar</title>
-    <meta name="google-site-verification" content="NXapZ-AQmq2n6oMxxkPfv3G9khsROXYWDnJG4Ye3zPw" />
-    <meta name="description"
-        content="Official academic portal of the Department of MCA, Odisha University of Technology and Research, Bhubaneswar.">
-    <meta property="og:title" content="Home | MCA, OUTR Bhubaneswar">
-    <meta property="og:description"
-        content="Official academic portal of the Department of MCA, Odisha University of Technology and Research, Bhubaneswar.">
-    <meta property="og:type" content="website">
-    <!-- STYLES: base = original design, enhancements = glow/shadow/ticker/slider polish -->
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-    <meta name="theme-color" content="#092b55">
-    <link rel="canonical" href="https://outr-mca.pages.dev/">
-    <meta property="og:url" content="https://outr-mca.pages.dev/">
-    <meta property="og:image" content="https://outr-mca.pages.dev/assets/images/og-image.png">
-    <meta property="og:site_name" content="Department of MCA, OUTR Bhubaneswar">
-    <meta property="og:locale" content="en_IN">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/enhancements.css">
-    <link rel="stylesheet" href="assets/css/phase4.css">
-    <script type="application/ld+json">
 
+    <!-- SEO Title -->
+    <title>OUTR MCA Bhubaneswar | Syllabus, Faculty & Student Resources</title>
+
+    <!-- SEO Description -->
+    <meta name="description"
+        content="Explore MCA academic information at OUTR Bhubaneswar, including course structure, syllabus, faculty details, library resources, notices and student information. An independent student-developed academic project.">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification"
+        content="NXapZ-AQmq2n6oMxxkPfv3G9khsROXYWDnJG4Ye3zPw">
+
+    <!-- Search Engine Indexing -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- Canonical URL -->
+    <link rel="canonical"
+        href="https://outr-mca.pages.dev/">
+
+    <!-- Website Identity -->
+    <meta name="author" content="OUTR MCA Student Project">
+    <meta name="theme-color" content="#092b55">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon"
+        href="/assets/images/apple-touch-icon.png">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+        content="OUTR MCA Bhubaneswar | Academic Information & Student Resources">
+
+    <meta property="og:description"
+        content="Explore MCA syllabus, academic information, faculty details, library resources and student facilities at OUTR Bhubaneswar. An independent student-developed project.">
+
+    <meta property="og:url"
+        content="https://outr-mca.pages.dev/">
+
+    <meta property="og:site_name"
+        content="OUTR MCA Academic Portal">
+
+    <meta property="og:locale" content="en_IN">
+
+    <meta property="og:image"
+        content="https://outr-mca.pages.dev/assets/images/og-image.png">
+
+    <meta property="og:image:alt"
+        content="OUTR MCA Bhubaneswar Academic Information Website">
+
+    <!-- Structured Data: University and MCA Department -->
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "CollegeOrUniversity",
-      "name": "Odisha University of Technology and Research",
-      "alternateName": "OUTR Bhubaneswar",
-      "url": "https://www.outr.ac.in/",
-      "logo": "https://outr-mca.pages.dev/assets/images/logo_outr.png",
-      "address": { "@type": "PostalAddress", "addressLocality": "Bhubaneswar", "addressRegion": "Odisha", "postalCode": "751029", "addressCountry": "IN" },
-      "department": {
-        "@type": "EducationalOrganization",
-        "name": "Department of Master of Computer Applications (MCA), School of Computer Sciences",
-        "url": "https://outr-mca.pages.dev/"
-      }
+      "@graph": [
+        {
+          "@type": "CollegeOrUniversity",
+          "@id": "https://www.outr.ac.in/#organization",
+          "name": "Odisha University of Technology and Research",
+          "alternateName": "OUTR Bhubaneswar",
+          "url": "https://www.outr.ac.in/",
+          "logo": "https://outr-mca.pages.dev/assets/images/logo_outr.png",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bhubaneswar",
+            "addressRegion": "Odisha",
+            "postalCode": "751029",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://outr-mca.pages.dev/#department",
+          "name": "Department of Master of Computer Applications, OUTR",
+          "alternateName": "OUTR MCA",
+          "url": "https://outr-mca.pages.dev/",
+          "parentOrganization": {
+            "@id": "https://www.outr.ac.in/#organization"
+          },
+          "description": "Independent student-developed academic information website providing information about the MCA programme at Odisha University of Technology and Research, Bhubaneswar."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://outr-mca.pages.dev/#website",
+          "url": "https://outr-mca.pages.dev/",
+          "name": "OUTR MCA Academic Information Portal",
+          "publisher": {
+            "@id": "https://outr-mca.pages.dev/#department"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
     }
     </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/enhancements.css">
+    <link rel="stylesheet" href="/assets/css/phase4.css">
+
 </head>
+
 
 <body>
     <!-- UTILITY BAR -->
